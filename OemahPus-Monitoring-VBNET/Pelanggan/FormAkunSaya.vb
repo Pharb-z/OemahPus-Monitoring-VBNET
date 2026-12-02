@@ -4,10 +4,17 @@ Public Class FormAkunSaya
 
     Private Sub FormAkunSaya_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Navigator.Register("akun", Me)
-        PelangganNav.Wire(Me, btnMenuDashboard, btnMenuProfil, btnMenuTracking,
-                          btnMenuReservasiPelanggan, btnMenuRiwayat, btnMenuAkun, btnLogout)
-        ApplyMenuAccess(btnMenuDashboard, btnMenuProfil, btnMenuTracking,
-                        btnMenuReservasiPelanggan, btnMenuRiwayat, btnMenuAkun)
+
+        ' Form ini dipakai semua role, jadi sidebar harus mengikuti role.
+        isPelanggan = String.Equals(UserSession.CurrentRole, "Pelanggan", StringComparison.OrdinalIgnoreCase)
+        If isPelanggan Then
+            PelangganNav.Wire(Me, btnMenuDashboard, btnMenuProfil, btnMenuTracking,
+                              btnMenuReservasiPelanggan, btnMenuRiwayat, btnMenuAkun, btnLogout)
+            ApplyMenuAccess(btnMenuDashboard, btnMenuProfil, btnMenuTracking,
+                            btnMenuReservasiPelanggan, btnMenuRiwayat, btnMenuAkun)
+        Else
+            SiapkanSidebarStaf()
+        End If
 
         txtUsername.Text = UserSession.CurrentUsername
         txtUsername.ReadOnly = True
@@ -17,7 +24,6 @@ Public Class FormAkunSaya
 
         ' Pelanggan punya baris customers (nama/telepon/email/alamat).
         ' Role lain hanya pakai users: sembunyikan field khusus pelanggan.
-        isPelanggan = String.Equals(UserSession.CurrentRole, "Pelanggan", StringComparison.OrdinalIgnoreCase)
         If isPelanggan Then
             Try
                 customerId = CustomerService.EnsureCustomerId()
@@ -31,6 +37,37 @@ Public Class FormAkunSaya
             txtNama.Text = UserSession.CurrentFullName
         End If
     End Sub
+
+    ' Sidebar karyawan: tombol Pelanggan disembunyikan, slot standar dibuat
+    ' programatik lalu di-wire StandardNav agar label/RBAC/reflow sama dengan form lain.
+    Private Sub SiapkanSidebarStaf()
+        For Each b As Button In {btnMenuProfil, btnMenuTracking, btnMenuReservasiPelanggan, btnMenuRiwayat}
+            b.Visible = False
+        Next
+
+        Dim layanan As Button = BuatTombolMenu("btnMenuLayanan", "Paket Layanan")
+        Dim customer As Button = BuatTombolMenu("btnMenuCustomer", "Customer")
+        Dim medis As Button = BuatTombolMenu("btnMenuPemeriksaanKucing", "Pemeriksaan")
+        Dim reservasi As Button = BuatTombolMenu("btnMenuReservasi", "Reservasi")
+        Dim laporan As Button = BuatTombolMenu("btnMenuLaporan", "Laporan")
+        Panel1.Controls.AddRange(New Control() {layanan, customer, medis, reservasi, laporan})
+
+        StandardNav.Wire(Me, btnMenuDashboard, layanan, customer, medis, reservasi, laporan,
+                         btnMenuAkun, btnLogout)
+        StandardNav.ApplyMenu(layanan, customer, medis, reservasi, laporan)
+    End Sub
+
+    Private Function BuatTombolMenu(nama As String, teks As String) As Button
+        Return New Button() With {
+            .Name = nama,
+            .Text = teks,
+            .BackColor = Color.Plum,
+            .ForeColor = Color.SeaShell,
+            .Font = New Font("Segoe UI", 9F, FontStyle.Bold),
+            .Size = New Size(165, 37),
+            .UseVisualStyleBackColor = False
+        }
+    End Function
 
     Private Sub HideCustomerFields()
         lblTelepon.Visible = False : txtTelepon.Visible = False

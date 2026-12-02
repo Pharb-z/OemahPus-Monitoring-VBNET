@@ -100,6 +100,7 @@ Module Navigator
     Public Sub Register(key As String, form As Form)
         If String.IsNullOrWhiteSpace(key) OrElse form Is Nothing Then Return
         forms(key) = form
+        FormCloseGuard.Pasang(form)
     End Sub
 
     Public Function GetRegistered(key As String) As Form

@@ -8,6 +8,10 @@ Public Class FormPembayaran
     <System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)>
     Friend Property Amount As Decimal = 0
 
+    ' 'DP' (default) atau 'Pelunasan'.
+    <System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)>
+    Friend Property PaymentType As String = "DP"
+
     Private paymentNo As String = String.Empty
     ' DP tidak boleh melebihi total (layanan bisa < 100.000).
     Private dpAmount As Decimal = ReservationDraft.DpAmount
@@ -32,10 +36,16 @@ Public Class FormPembayaran
             btnBayar.Enabled = False
             btnSelesai.Enabled = True
         Else
-            If Amount > 0 Then dpAmount = Math.Min(ReservationDraft.DpAmount, Amount)
+            If String.Equals(PaymentType, "Pelunasan", StringComparison.OrdinalIgnoreCase) Then
+                dpAmount = Amount
+            ElseIf Amount > 0 Then
+                dpAmount = Math.Min(ReservationDraft.DpAmount, Amount)
+            End If
+            Dim judulBayar As String = If(String.Equals(PaymentType, "Pelunasan", StringComparison.OrdinalIgnoreCase),
+                                          "Pelunasan", "DP dibayar")
             txtRincian.Text = "No. Reservasi: " & ReservationNo & Environment.NewLine &
                               "Total tagihan: Rp " & Amount.ToString("N0") & Environment.NewLine &
-                              "DP dibayar: Rp " & dpAmount.ToString("N0") & Environment.NewLine &
+                              judulBayar & ": Rp " & dpAmount.ToString("N0") & Environment.NewLine &
                               "Catatan: pembayaran di prototipe ini hanya simulasi."
             lblStatus.Text = "Status: Menunggu pembayaran"
             btnSelesai.Enabled = False
@@ -62,8 +72,9 @@ Public Class FormPembayaran
             ' Semua pembayaran masuk 'Menunggu'; verifikasi dilakukan StafOperasional.
             ' paid_at NOT NULL di schema: catat waktu mulai bayar (QRIS pun tidak NULL).
             Exec("INSERT INTO payments (payment_no, reservation_id, payment_type, method, amount, status, paid_at) " &
-                 "VALUES (@no, @rid, 'DP', @method, @amount, 'Menunggu', @paid)",
+                 "VALUES (@no, @rid, @type, @method, @amount, 'Menunggu', @paid)",
                  P("@no", paymentNo), P("@rid", Convert.ToInt32(resId)),
+                 P("@type", PaymentType),
                  P("@method", metode), P("@amount", dpAmount),
                  P("@paid", Date.Now))
 

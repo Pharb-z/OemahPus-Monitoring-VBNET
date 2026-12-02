@@ -9,6 +9,8 @@ Public Class FormPembayaran
     Friend Property Amount As Decimal = 0
 
     Private paymentNo As String = String.Empty
+    ' DP tidak boleh melebihi total (layanan bisa < 100.000).
+    Private dpAmount As Decimal = ReservationDraft.DpAmount
 
     Private Sub FormPembayaran_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Navigator.Register("pembayaran", Me)
@@ -30,9 +32,10 @@ Public Class FormPembayaran
             btnBayar.Enabled = False
             btnSelesai.Enabled = True
         Else
+            If Amount > 0 Then dpAmount = Math.Min(ReservationDraft.DpAmount, Amount)
             txtRincian.Text = "No. Reservasi: " & ReservationNo & Environment.NewLine &
                               "Total tagihan: Rp " & Amount.ToString("N0") & Environment.NewLine &
-                              "DP dibayar: Rp " & ReservationDraft.DpAmount.ToString("N0") & Environment.NewLine &
+                              "DP dibayar: Rp " & dpAmount.ToString("N0") & Environment.NewLine &
                               "Catatan: pembayaran di prototipe ini hanya simulasi."
             lblStatus.Text = "Status: Menunggu pembayaran"
             btnSelesai.Enabled = False
@@ -57,11 +60,12 @@ Public Class FormPembayaran
             Dim metode As String = cmbMetode.Text
             Dim isQris As Boolean = String.Equals(metode, "QRIS", StringComparison.OrdinalIgnoreCase)
             ' Semua pembayaran masuk 'Menunggu'; verifikasi dilakukan StafOperasional.
+            ' paid_at NOT NULL di schema: catat waktu mulai bayar (QRIS pun tidak NULL).
             Exec("INSERT INTO payments (payment_no, reservation_id, payment_type, method, amount, status, paid_at) " &
                  "VALUES (@no, @rid, 'DP', @method, @amount, 'Menunggu', @paid)",
                  P("@no", paymentNo), P("@rid", Convert.ToInt32(resId)),
-                 P("@method", metode), P("@amount", ReservationDraft.DpAmount),
-                 P("@paid", If(isQris, CObj(DBNull.Value), CObj(Date.Now))))
+                 P("@method", metode), P("@amount", dpAmount),
+                 P("@paid", Date.Now))
 
             lblStatus.Text = "Status: Menunggu verifikasi"
             btnBayar.Enabled = False
@@ -71,13 +75,13 @@ Public Class FormPembayaran
                 Dim qris As New FormPembayaranQris()
                 qris.PaymentNo = paymentNo
                 qris.ReservationNo = ReservationNo
-                qris.Amount = ReservationDraft.DpAmount
+                qris.Amount = dpAmount
                 Navigator.GoWithInstance(Me, "pembayaranQris", qris, String.Empty)
             Else
                 Dim sukses As New FormPembayaranSukses()
                 sukses.PaymentNo = paymentNo
                 sukses.ReservationNo = ReservationNo
-                sukses.Amount = ReservationDraft.DpAmount
+                sukses.Amount = dpAmount
                 sukses.Method = metode
                 Navigator.GoWithInstance(Me, "pembayaranSukses", sukses, String.Empty)
             End If

@@ -268,6 +268,8 @@ Public Class FormReservasiWizard
         Try
             Dim no As String = "RSV" & DateTime.Now.ToString("yyyyMMddHHmmssfff")
             Dim total As Decimal = HitungTotal()
+            ' DP dibatasi total supaya tidak melebihi tagihan (mis. layanan murah).
+            Dim dp As Decimal = Math.Min(ReservationDraft.DpAmount, total)
             Dim resId As Integer = 0
             ' Reservasi + rincian layanan harus satu transaksi; id header diambil
             ' dari koneksi yang sama (LAST_INSERT_ID per-sesi).
@@ -279,7 +281,7 @@ Public Class FormReservasiWizard
                        P("@no", no), P("@cid", customerId), P("@cat", ReservationDraft.Current.CatId),
                        P("@usr", UserSession.CurrentUserId), P("@in", dtpCheckIn.Value.Date),
                        P("@out", dtpCheckOut.Value.Date), P("@pickup", ReservationDraft.Current.NeedPickup),
-                       P("@dp", ReservationDraft.DpAmount), P("@total", total),
+                       P("@dp", dp), P("@total", total),
                        P("@notes", ReservationDraft.Current.HealthNotes))
 
                    For Each id As Integer In ReservationDraft.Current.ServiceIds

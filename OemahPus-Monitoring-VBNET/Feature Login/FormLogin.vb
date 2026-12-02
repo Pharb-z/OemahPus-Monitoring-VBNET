@@ -3,7 +3,14 @@ Imports System.Text.RegularExpressions
 Public Class FormLogin
     Private Sub FormLogin_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         txtPassword.UseSystemPasswordChar = True
+        AcceptButton = btnLogin
 
+    End Sub
+
+    ' Flag logout harus di-reset begitu login tampil lagi, supaya menutup
+    ' dashboard berikutnya kembali memicu Application.Exit.
+    Private Sub FormLogin_VisibleChanged(sender As Object, e As EventArgs) Handles MyBase.VisibleChanged
+        If Visible Then AppState.LoggingOut = False
     End Sub
 
     ' Menampilkan atau menyembunyikan password
@@ -37,6 +44,7 @@ Public Class FormLogin
             Return
         End If
 
+        btnLogin.Enabled = False
         Try
 
             ' Mengambil data akun dari database
@@ -126,6 +134,8 @@ Public Class FormLogin
 
             ShowGeneralError(ex)
 
+        Finally
+            btnLogin.Enabled = True
         End Try
 
 

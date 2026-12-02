@@ -26,10 +26,16 @@ Public Class FormRiwayatLayanan
                 "s.weight_kg, s.temperature_c, s.parasite_found, s.health_notes, r.status " &
                 "FROM stay_records s INNER JOIN reservations r ON s.reservation_id=r.reservation_id " &
                 "INNER JOIN cats c ON r.cat_id=c.cat_id ORDER BY s.checkin_at DESC")
+            GridEmptyState.TampilkanKosong(dgvLaporan, "Belum ada laporan harian.")
+            GridEmptyState.TampilkanKosong(dgvStay, "Belum ada catatan menginap.")
         Catch ex As Exception
             MessageBox.Show("Gagal memuat riwayat: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
+    End Sub
+
+    Private Sub FormRiwayatLayanan_VisibleChanged(sender As Object, e As EventArgs) Handles MyBase.VisibleChanged
+        If Visible Then LoadData()
     End Sub
 
     Private Sub dgvLaporan_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles dgvLaporan.CellFormatting

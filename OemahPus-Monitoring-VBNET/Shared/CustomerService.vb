@@ -7,8 +7,7 @@ Module CustomerService
             P("@uid", UserSession.CurrentUserId))
         If found IsNot Nothing AndAlso found IsNot DBNull.Value Then Return Convert.ToInt32(found)
 
-        Exec("INSERT INTO customers (user_id, full_name, phone) VALUES (@uid, @nama, '-')",
-             P("@uid", UserSession.CurrentUserId), P("@nama", UserSession.CurrentFullName))
-        Return Convert.ToInt32(Scalar("SELECT LAST_INSERT_ID()"))
+        Return Insert("INSERT INTO customers (user_id, full_name, phone) VALUES (@uid, @nama, '-')",
+                      P("@uid", UserSession.CurrentUserId), P("@nama", UserSession.CurrentFullName))
     End Function
 End Module

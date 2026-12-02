@@ -43,10 +43,15 @@ Public Class FormRiwayatOwner
                         "INNER JOIN cats c ON r.cat_id=c.cat_id " &
                         "ORDER BY d.report_date DESC, d.report_id DESC")
             End Select
+            GridEmptyState.TampilkanKosong(dgvRiwayat, "Belum ada data " & cmbJenis.Text.ToLower() & ".")
         Catch ex As Exception
             MessageBox.Show("Gagal memuat riwayat: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
+    End Sub
+
+    Private Sub FormRiwayatOwner_VisibleChanged(sender As Object, e As EventArgs) Handles MyBase.VisibleChanged
+        If Visible Then cmbJenis_SelectedIndexChanged(Nothing, EventArgs.Empty)
     End Sub
 
     Private Sub dgvRiwayat_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles dgvRiwayat.CellFormatting

@@ -9,6 +9,8 @@ Public Class FormCustomer
                               btnMenuPemeriksaanKucing, btnMenuReservasi, btnMenuLaporan, btnMenuAkun)
         StandardNav.Wire(Me, btnMenuDashboard, btnMenuLayanan, btnMenuCustomer,
                          btnMenuPemeriksaanKucing, btnMenuReservasi, btnMenuLaporan, btnMenuAkun, btnLogout)
+        btnUbah.Enabled = False
+        btnHapus.Enabled = False
         LoadGrid()
     End Sub
 
@@ -30,7 +32,9 @@ Public Class FormCustomer
             If dgvCustomer.Columns.Contains("phone") Then dgvCustomer.Columns("phone").HeaderText = "No Telepon"
             If dgvCustomer.Columns.Contains("address") Then dgvCustomer.Columns("address").HeaderText = "Alamat"
             If dgvCustomer.Columns.Contains("email") Then dgvCustomer.Columns("email").HeaderText = "Email"
-            dgvCustomer.ClearSelection()
+            dgvCustomer.CurrentCell = Nothing
+            PerbaruiTombol()
+            GridEmptyState.TampilkanKosong(dgvCustomer, "Belum ada data customer.")
         Catch ex As Exception
             MessageBox.Show("Gagal memuat data customer: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
@@ -47,6 +51,16 @@ Public Class FormCustomer
         If v Is Nothing OrElse v Is DBNull.Value Then Return 0
         Return Convert.ToInt32(v)
     End Function
+
+    Private Sub dgvCustomer_SelectionChanged(sender As Object, e As EventArgs) Handles dgvCustomer.SelectionChanged
+        PerbaruiTombol()
+    End Sub
+
+    Private Sub PerbaruiTombol()
+        Dim ada As Boolean = dgvCustomer.Columns.Contains("customer_id") AndAlso SelectedCustomerId() <> 0
+        btnUbah.Enabled = ada
+        btnHapus.Enabled = ada
+    End Sub
 
     ' Buang instance edit lama supaya tidak menumpuk form tersembunyi.
     Private Sub BukaEdit(customerId As Integer)

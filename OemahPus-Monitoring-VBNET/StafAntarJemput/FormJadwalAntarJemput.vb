@@ -9,6 +9,7 @@ Public Class FormJadwalAntarJemput
         StandardNav.ApplyMenu(btnMenuDashboard, btnMenuLayanan, btnMenuCustomer,
                         btnMenuPemeriksaanKucing, btnMenuReservasi, btnMenuLaporan, btnMenuAkun)
         dtpTanggal.Value = Today
+        btnDetail.Enabled = False
         LoadData()
     End Sub
 
@@ -33,6 +34,9 @@ Public Class FormJadwalAntarJemput
                 dgvJadwal.DataSource = GetTable(sql, P("@uid", UserSession.CurrentUserId),
                                                 P("@d", dtpTanggal.Value.Date))
             End If
+            dgvJadwal.CurrentCell = Nothing
+            PerbaruiTombol()
+            GridEmptyState.TampilkanKosong(dgvJadwal, "Belum ada tugas antar jemput.")
         Catch ex As Exception
             MessageBox.Show("Gagal memuat jadwal: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
@@ -46,6 +50,18 @@ Public Class FormJadwalAntarJemput
     Private Sub chkSemua_CheckedChanged(sender As Object, e As EventArgs) Handles chkSemua.CheckedChanged
         dtpTanggal.Enabled = Not chkSemua.Checked
         LoadData()
+    End Sub
+
+    Private Sub FormJadwalAntarJemput_VisibleChanged(sender As Object, e As EventArgs) Handles MyBase.VisibleChanged
+        If Visible Then LoadData()
+    End Sub
+
+    Private Sub dgvJadwal_SelectionChanged(sender As Object, e As EventArgs) Handles dgvJadwal.SelectionChanged
+        PerbaruiTombol()
+    End Sub
+
+    Private Sub PerbaruiTombol()
+        btnDetail.Enabled = dgvJadwal.CurrentRow IsNot Nothing
     End Sub
 
     Private Sub btnDetail_Click(sender As Object, e As EventArgs) Handles btnDetail.Click

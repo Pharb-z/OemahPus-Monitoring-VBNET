@@ -38,6 +38,8 @@ Public Class FormPetTracking
                 "WHERE cu.user_id=@uid " &
                 "ORDER BY dr.report_date DESC LIMIT 20",
                 P("@uid", UserSession.CurrentUserId))
+            GridEmptyState.TampilkanKosong(dgvPenitipan, "Tidak ada penitipan aktif.")
+            GridEmptyState.TampilkanKosong(dgvLaporan, "Belum ada laporan harian.")
         Catch ex As Exception
             MessageBox.Show("Gagal memuat pet tracking: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)

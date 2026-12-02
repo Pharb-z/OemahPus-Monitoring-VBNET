@@ -22,18 +22,20 @@ Public Class FormPembayaran
         cmbMetode.DropDownStyle = ComboBoxStyle.DropDownList
         cmbMetode.Items.Clear()
         cmbMetode.Items.Add("QRIS")
-        cmbMetode.Items.Add("Tunai di Lokasi")
+        cmbMetode.Items.Add("Tunai")
         cmbMetode.SelectedIndex = 0
 
         If String.IsNullOrWhiteSpace(ReservationNo) Then
             lblStatus.Text = "Status: tidak ada reservasi baru."
             btnBayar.Enabled = False
+            btnSelesai.Enabled = True
         Else
             txtRincian.Text = "No. Reservasi: " & ReservationNo & Environment.NewLine &
                               "Total tagihan: Rp " & Amount.ToString("N0") & Environment.NewLine &
-                              "DP dibayar: Rp 100.000" & Environment.NewLine &
+                              "DP dibayar: Rp " & ReservationDraft.DpAmount.ToString("N0") & Environment.NewLine &
                               "Catatan: pembayaran di prototipe ini hanya simulasi."
             lblStatus.Text = "Status: Menunggu pembayaran"
+            btnSelesai.Enabled = False
         End If
     End Sub
 
@@ -49,37 +51,40 @@ Public Class FormPembayaran
             Return
         End If
 
+        btnBayar.Enabled = False
         Try
             paymentNo = "PAY" & DateTime.Now.ToString("yyyyMMddHHmmssfff")
             Dim metode As String = cmbMetode.Text
             Dim isQris As Boolean = String.Equals(metode, "QRIS", StringComparison.OrdinalIgnoreCase)
-            ' QRIS menunggu simulasi; tunai langsung valid.
-            Dim status As String = If(isQris, "Menunggu", "Valid")
-            Exec("INSERT INTO payments (payment_no, reservation_id, payment_type, method, amount, status) " &
-                 "VALUES (@no, @rid, 'DP', @method, @amount, @status)",
+            ' Semua pembayaran masuk 'Menunggu'; verifikasi dilakukan StafOperasional.
+            Exec("INSERT INTO payments (payment_no, reservation_id, payment_type, method, amount, status, paid_at) " &
+                 "VALUES (@no, @rid, 'DP', @method, @amount, 'Menunggu', @paid)",
                  P("@no", paymentNo), P("@rid", Convert.ToInt32(resId)),
-                 P("@method", metode), P("@amount", Amount), P("@status", status))
+                 P("@method", metode), P("@amount", ReservationDraft.DpAmount),
+                 P("@paid", If(isQris, CObj(DBNull.Value), CObj(Date.Now))))
 
-            lblStatus.Text = "Status: " & If(isQris, "Menunggu pembayaran (QRIS)", "Valid (tunai di lokasi)")
+            lblStatus.Text = "Status: Menunggu verifikasi"
             btnBayar.Enabled = False
+            btnSelesai.Enabled = True
 
             If isQris Then
                 Dim qris As New FormPembayaranQris()
                 qris.PaymentNo = paymentNo
                 qris.ReservationNo = ReservationNo
-                qris.Amount = Amount
+                qris.Amount = ReservationDraft.DpAmount
                 Navigator.GoWithInstance(Me, "pembayaranQris", qris, String.Empty)
             Else
                 Dim sukses As New FormPembayaranSukses()
                 sukses.PaymentNo = paymentNo
                 sukses.ReservationNo = ReservationNo
-                sukses.Amount = Amount
+                sukses.Amount = ReservationDraft.DpAmount
                 sukses.Method = metode
                 Navigator.GoWithInstance(Me, "pembayaranSukses", sukses, String.Empty)
             End If
         Catch ex As Exception
             MessageBox.Show("Gagal menyimpan pembayaran: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
+            btnBayar.Enabled = True
         End Try
     End Sub
 

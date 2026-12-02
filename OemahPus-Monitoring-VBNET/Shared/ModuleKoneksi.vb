@@ -1,9 +1,16 @@
 ﻿Imports MySql.Data.MySqlClient
 
 Module ModuleKoneksi
-    ' Connection String disesuaikan dengan host 127.0.0.1 dan port 3306
-    Public strKoneksi As String = "server=127.0.0.1;port=3306;user id=root;password=;database=OmiDB"
+    ' Kredensial bisa di-override lewat environment variable OEMAH_CONN.
+    ' Fallback di bawah hanya untuk MySQL lokal default (dev).
+    Public strKoneksi As String = KoneksiDariEnv()
     Public koneksi As MySqlConnection
+
+    Private Function KoneksiDariEnv() As String
+        Dim custom As String = Environment.GetEnvironmentVariable("OEMAH_CONN")
+        If Not String.IsNullOrWhiteSpace(custom) Then Return custom
+        Return "server=127.0.0.1;port=3306;user id=root;password=;database=OmiDB"
+    End Function
 
     ' Sub untuk membuka koneksi ke database
     Public Sub BukaKoneksi()

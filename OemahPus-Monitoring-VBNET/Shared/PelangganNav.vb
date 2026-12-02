@@ -22,12 +22,7 @@ Module PelangganNav
         AddHandler akun.Click, Sub(s As Object, e As EventArgs)
                                    Navigator.Go(f, "akun", Function() New FormAkunSaya())
                                End Sub
-        AddHandler logout.Click, Sub(s As Object, e As EventArgs)
-                                     If MessageBox.Show("Yakin ingin logout?", "Konfirmasi Logout",
-                                                        MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then Return
-                                     Navigator.Clear()
-                                     FormLogin.Show()
-                                     f.Close()
-                                 End Sub
+        AddHandler logout.Click, Sub(s As Object, e As EventArgs) SessionActions.Logout(f)
+        NavLayout.Reflow(logout.Parent)
     End Sub
 End Module

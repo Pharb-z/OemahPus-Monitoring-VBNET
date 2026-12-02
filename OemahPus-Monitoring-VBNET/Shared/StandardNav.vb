@@ -1,3 +1,4 @@
+Imports System.Drawing
 Imports System.Windows.Forms
 
 ' Sidebar 6-slot standar, dipakai form StafOperasional / StafAntarJemput / Owner.
@@ -37,6 +38,11 @@ Module StandardNav
                     If UserSession.CurrentRole = "Owner" Then b.Text = "Riwayat"
             End Select
         Next
+
+        ' Rapatkan slot yang tersisa setelah menu disembunyikan RBAC.
+        If buttons.Length > 0 AndAlso buttons(0) IsNot Nothing Then
+            NavLayout.Reflow(buttons(0).Parent)
+        End If
     End Sub
 
     ' Form tanpa tombol Logout cukup pakai versi menu saja.
@@ -59,13 +65,7 @@ Module StandardNav
                     medis As Button, reservasi As Button, laporan As Button,
                     akun As Button, logout As Button)
         WireMenu(f, dash, layanan, customer, medis, reservasi, laporan, akun)
-        AddHandler logout.Click, Sub(s As Object, e As EventArgs)
-                                     If MessageBox.Show("Yakin ingin logout?", "Konfirmasi Logout",
-                                                        MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then Return
-                                     Navigator.Clear()
-                                     FormLogin.Show()
-                                     f.Close()
-                                 End Sub
+        AddHandler logout.Click, Sub(s As Object, e As EventArgs) SessionActions.Logout(f)
     End Sub
 
     Public Sub GoLayanan(f As Form)
@@ -131,5 +131,73 @@ Module StandardNav
             MessageBox.Show("Gagal membuka detail pesanan: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
+    End Sub
+End Module
+
+' Overlay "Tidak ada data" di atas grid kosong. Label dibuat sekali per grid,
+' lalu tinggal di-toggle. Dipanggil setelah DataSource di-set.
+Module GridEmptyState
+    Public Sub TampilkanKosong(grid As DataGridView, pesan As String)
+        If grid Is Nothing OrElse grid.Parent Is Nothing Then Return
+
+        Dim nama As String = "lblEmpty_" & grid.Name
+        Dim lbl As Label = grid.Parent.Controls.OfType(Of Label)().
+            FirstOrDefault(Function(x) x.Name = nama)
+
+        If lbl Is Nothing Then
+            lbl = New Label() With {
+                .Name = nama,
+                .TextAlign = ContentAlignment.MiddleCenter,
+                .BackColor = Color.White,
+                .ForeColor = Color.Gray,
+                .Font = New Font("Segoe UI", 10F, FontStyle.Italic),
+                .Visible = False
+            }
+            grid.Parent.Controls.Add(lbl)
+        End If
+
+        lbl.Bounds = grid.Bounds
+        lbl.Text = pesan
+        lbl.Visible = grid.Rows.Count = 0
+        If lbl.Visible Then lbl.BringToFront()
+    End Sub
+End Module
+
+' Rapikan posisi tombol sidebar yang terlihat supaya tidak menyisakan slot
+' bolong ketika sebagian menu disembunyikan RBAC. Dipanggil setelah visibilitas final.
+Module NavLayout
+    Private Const StartLeft As Integer = 38
+    Private Const StartTop As Integer = 160
+    Private Const Gap As Integer = 60
+
+    Public Sub Reflow(sidebar As Control)
+        If sidebar Is Nothing Then Return
+        Dim f = sidebar.FindForm()
+        ' Saat Load, form belum tampil sehingga Control.Visible masih False
+        ' (getter ikut parent). Tunda reflow ke Shown agar visibilitas terdeteksi.
+        If f IsNot Nothing AndAlso f.Visible Then
+            DoReflow(sidebar)
+        ElseIf f IsNot Nothing Then
+            AddHandler f.Shown, Sub(s, e) DoReflow(sidebar)
+        Else
+            DoReflow(sidebar)
+        End If
+    End Sub
+
+    Private Sub DoReflow(sidebar As Control)
+        Dim items As List(Of Button) = sidebar.Controls.OfType(Of Button)().
+            Where(Function(b) b.Visible AndAlso
+                              (b.Name.StartsWith("btnMenu", StringComparison.Ordinal) OrElse
+                               b.Name = "btnLogout")).
+            OrderBy(Function(b) b.Top).
+            ThenBy(Function(b) b.Left).
+            ToList()
+
+        Dim y As Integer = StartTop
+        For Each b As Button In items
+            b.Left = StartLeft
+            b.Top = y
+            y += Gap
+        Next
     End Sub
 End Module

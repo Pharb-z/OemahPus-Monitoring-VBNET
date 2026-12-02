@@ -13,6 +13,8 @@ Public Class FormRegister
 
     Private Sub FormRegister_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         txtEmail.Focus()
+        AcceptButton = btnRegister
+        CancelButton = btnBack
     End Sub
 
     Private Sub chkShowPassword_CheckedChanged(sender As Object, e As EventArgs) Handles chkShowPassword.CheckedChanged
@@ -59,6 +61,7 @@ Public Class FormRegister
             Return
         End If
 
+        btnRegister.Enabled = False
         Try
             If Convert.ToInt32(Scalar("SELECT COUNT(*) FROM users WHERE username=@u", P("@u", username))) > 0 Then
                 Fail("Username atau email sudah terdaftar.")
@@ -71,16 +74,19 @@ Public Class FormRegister
 
             ' full_name wajib di tabel users; prototipe signup tidak punya kolomnya.
             Dim fullName As String = username
-            Exec("INSERT INTO users (username, password_hash, full_name, role, is_active) " &
-                 "VALUES (@u, @h, @n, 'Pelanggan', 1)",
-                 P("@u", username), P("@h", BCrypt.Net.BCrypt.HashPassword(password)),
-                 P("@n", fullName))
-            Dim id As Integer = Convert.ToInt32(Scalar("SELECT LAST_INSERT_ID()"))
-
-            ' ponytail: dua Exec tanpa transaksi; EnsureCustomerId di form Pelanggan
-            ' menambal baris customers kalau insert ini gagal.
-            Exec("INSERT INTO customers (user_id, full_name, phone, email) VALUES (@id, @n, @p, @e)",
-                 P("@id", id), P("@n", fullName), P("@p", phone), P("@e", email))
+            Dim passwordHash As String = BCrypt.Net.BCrypt.HashPassword(password)
+            Dim id As Integer = 0
+            ' users + customers harus satu transaksi: kalau customers gagal,
+            ' baris users tidak boleh tertinggal (FK fk_customers_users).
+            Tx(Sub(conn, tran)
+                   id = InsertIn(conn, tran,
+                       "INSERT INTO users (username, password_hash, full_name, role, is_active) " &
+                       "VALUES (@u, @h, @n, 'Pelanggan', 1)",
+                       P("@u", username), P("@h", passwordHash), P("@n", fullName))
+                   ExecIn(conn, tran,
+                       "INSERT INTO customers (user_id, full_name, phone, email) VALUES (@id, @n, @p, @e)",
+                       P("@id", id), P("@n", fullName), P("@p", phone), P("@e", email))
+               End Sub)
 
             NewUserId = id
             NewUsername = username
@@ -94,6 +100,8 @@ Public Class FormRegister
         Catch ex As Exception
             MessageBox.Show("Gagal mendaftar: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            btnRegister.Enabled = True
         End Try
     End Sub
 

@@ -76,30 +76,38 @@ Public Class FormAkunSaya
             End If
         End If
 
-        Try
-            Exec("UPDATE users SET full_name=@nama WHERE user_id=@id",
-                 P("@nama", txtNama.Text.Trim()), P("@id", UserSession.CurrentUserId))
-            If isPelanggan Then
-                Exec("UPDATE customers SET full_name=@nama, phone=@telpon, email=@email, address=@alamat " &
-                     "WHERE customer_id=@cid",
-                     P("@nama", txtNama.Text.Trim()), P("@telpon", txtTelepon.Text.Trim()),
-                     P("@email", txtEmail.Text.Trim()), P("@alamat", txtAlamat.Text.Trim()),
-                     P("@cid", customerId))
+        ' Verifikasi password lama SEBELUM update apa pun, supaya password salah
+        ' tidak meninggalkan perubahan nama/alamat yang sudah tersimpan.
+        Dim newHash As String = Nothing
+        If changePassword Then
+            Dim hash As Object = Scalar("SELECT password_hash FROM users WHERE user_id=@id",
+                                        P("@id", UserSession.CurrentUserId))
+            If hash Is Nothing OrElse hash Is DBNull.Value OrElse
+               Not BCrypt.Net.BCrypt.Verify(txtPassLama.Text, hash.ToString()) Then
+                MessageBox.Show("Password lama salah.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Return
             End If
-            UserSession.CurrentFullName = txtNama.Text.Trim()
+            newHash = BCrypt.Net.BCrypt.HashPassword(txtPassBaru.Text)
+        End If
 
-            If changePassword Then
-                Dim hash As Object = Scalar("SELECT password_hash FROM users WHERE user_id=@id",
-                                            P("@id", UserSession.CurrentUserId))
-                If hash Is Nothing OrElse hash Is DBNull.Value OrElse
-                   Not BCrypt.Net.BCrypt.Verify(txtPassLama.Text, hash.ToString()) Then
-                    MessageBox.Show("Password lama salah.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                    Return
-                End If
-                Exec("UPDATE users SET password_hash=@hash WHERE user_id=@id",
-                     P("@hash", BCrypt.Net.BCrypt.HashPassword(txtPassBaru.Text)),
-                     P("@id", UserSession.CurrentUserId))
-            End If
+        Try
+            Tx(Sub(conn, tran)
+                   ExecIn(conn, tran, "UPDATE users SET full_name=@nama WHERE user_id=@id",
+                          P("@nama", txtNama.Text.Trim()), P("@id", UserSession.CurrentUserId))
+                   If isPelanggan Then
+                       ExecIn(conn, tran,
+                           "UPDATE customers SET full_name=@nama, phone=@telpon, email=@email, address=@alamat " &
+                           "WHERE customer_id=@cid",
+                           P("@nama", txtNama.Text.Trim()), P("@telpon", txtTelepon.Text.Trim()),
+                           P("@email", txtEmail.Text.Trim()), P("@alamat", txtAlamat.Text.Trim()),
+                           P("@cid", customerId))
+                   End If
+                   If changePassword Then
+                       ExecIn(conn, tran, "UPDATE users SET password_hash=@hash WHERE user_id=@id",
+                              P("@hash", newHash), P("@id", UserSession.CurrentUserId))
+                   End If
+               End Sub)
+            UserSession.CurrentFullName = txtNama.Text.Trim()
 
             txtPassLama.Clear()
             txtPassBaru.Clear()

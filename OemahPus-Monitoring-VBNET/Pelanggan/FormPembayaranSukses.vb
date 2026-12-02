@@ -49,8 +49,7 @@ Public Class FormPembayaranSukses
                         "Metode         : " & Method & Environment.NewLine &
                         "Tanggal        : " & paidAt & Environment.NewLine &
                         "Status         : " & status
-        txtRincian.Text = "Total tagihan  : Rp " & Amount.ToString("N0") & Environment.NewLine &
-                          "DP dibayar     : Rp 100.000" & Environment.NewLine &
+        txtRincian.Text = "Nominal dibayar (DP) : Rp " & Amount.ToString("N0") & Environment.NewLine &
                           Environment.NewLine &
                           "Catatan: ini simulasi prototipe," & Environment.NewLine &
                           "bukan bukti transaksi yang sah."

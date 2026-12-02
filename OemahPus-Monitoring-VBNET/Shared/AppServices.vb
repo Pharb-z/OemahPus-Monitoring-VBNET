@@ -42,6 +42,55 @@ Module DatabaseHelper
             Return command.ExecuteNonQuery()
         End Using
     End Function
+
+    ''' <summary>
+    ''' INSERT lalu kembalikan AUTO_INCREMENT dari koneksi yang sama. LAST_INSERT_ID()
+    ''' bersifat per-sesi, jadi tidak boleh dibaca lewat koneksi lain (selalu 0).
+    ''' </summary>
+    Public Function Insert(sql As String, ParamArray parameters() As MySqlParameter) As Integer
+        Using connection As MySqlConnection = OpenConnection(), command As New MySqlCommand(sql, connection)
+            If parameters IsNot Nothing Then command.Parameters.AddRange(parameters)
+            command.ExecuteNonQuery()
+            Return Convert.ToInt32(command.LastInsertedId)
+        End Using
+    End Function
+
+    ''' <summary>
+    ''' Jalankan beberapa perintah dalam satu transaksi pada satu koneksi.
+    ''' Rollback otomatis bila terjadi error, lalu error dilempar ulang.
+    ''' </summary>
+    Public Sub Tx(action As Action(Of MySqlConnection, MySqlTransaction))
+        Using connection As MySqlConnection = OpenConnection()
+            Using transaction As MySqlTransaction = connection.BeginTransaction()
+                Try
+                    action(connection, transaction)
+                    transaction.Commit()
+                Catch
+                    transaction.Rollback()
+                    Throw
+                End Try
+            End Using
+        End Using
+    End Sub
+
+    ''' <summary>Exec memakai koneksi/transaksi yang sudah dibuka.</summary>
+    Public Function ExecIn(connection As MySqlConnection, transaction As MySqlTransaction,
+                          sql As String, ParamArray parameters() As MySqlParameter) As Integer
+        Using command As New MySqlCommand(sql, connection, transaction)
+            If parameters IsNot Nothing Then command.Parameters.AddRange(parameters)
+            Return command.ExecuteNonQuery()
+        End Using
+    End Function
+
+    ''' <summary>Insert memakai koneksi/transaksi yang sudah dibuka; kembalikan id baru.</summary>
+    Public Function InsertIn(connection As MySqlConnection, transaction As MySqlTransaction,
+                             sql As String, ParamArray parameters() As MySqlParameter) As Integer
+        Using command As New MySqlCommand(sql, connection, transaction)
+            If parameters IsNot Nothing Then command.Parameters.AddRange(parameters)
+            command.ExecuteNonQuery()
+            Return Convert.ToInt32(command.LastInsertedId)
+        End Using
+    End Function
 End Module
 
 Module Navigator
@@ -125,7 +174,12 @@ Module Navigator
     ''' <summary>Menampilkan form yang sudah dibuat/diisi tanpa membuat ulang.</summary>
     Public Sub GoWithInstance(current As Form, key As String, target As Form, sourceKey As String)
         If target Is Nothing Then Return
+        Dim previous As Form = GetRegistered(key)
         Register(key, target)
+        If previous IsNot Nothing AndAlso previous IsNot target AndAlso previous IsNot current Then
+            previous.Hide()
+            previous.Dispose()
+        End If
         If target Is current Then Return
         target.Show()
         If current IsNot Nothing Then current.Hide()

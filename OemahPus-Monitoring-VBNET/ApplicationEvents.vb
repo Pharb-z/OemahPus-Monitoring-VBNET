@@ -24,6 +24,11 @@ Namespace My
     ' End Sub
 
     Partial Friend Class MyApplication
-
+        ' Pertahankan fix DPI walau Application.Designer.vb diregenerasi generator VB.
+        Private Sub MyApplication_ApplyApplicationDefaults(
+                sender As Object, e As ApplyApplicationDefaultsEventArgs) _
+                Handles Me.ApplyApplicationDefaults
+            e.HighDpiMode = HighDpiMode.SystemAware
+        End Sub
     End Class
 End Namespace

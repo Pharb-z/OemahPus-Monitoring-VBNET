@@ -23,6 +23,8 @@ Public Class FormReservasiWizard
         txtCatatan.Multiline = True
         txtRingkasan.Multiline = True
         txtRingkasan.ReadOnly = True
+        dtpCheckIn.MinDate = Today
+        If dtpCheckOut.Value.Date < Today Then dtpCheckOut.Value = Today.AddDays(1)
         cmbKucing.DropDownStyle = ComboBoxStyle.DropDownList
         ConfigureGrid()
 
@@ -262,23 +264,37 @@ Public Class FormReservasiWizard
     End Sub
 
     Private Sub btnAjukan_Click(sender As Object, e As EventArgs) Handles btnAjukan.Click
+        btnAjukan.Enabled = False
         Try
             Dim no As String = "RSV" & DateTime.Now.ToString("yyyyMMddHHmmssfff")
             Dim total As Decimal = HitungTotal()
-            Exec("INSERT INTO reservations (reservation_no, customer_id, cat_id, created_by, " &
-                 "check_in_date, check_out_date, need_pickup, status, dp_amount, total_amount, notes) " &
-                 "VALUES (@no, @cid, @cat, @usr, @in, @out, @pickup, 'Menunggu', 100000, @total, @notes)",
-                 P("@no", no), P("@cid", customerId), P("@cat", ReservationDraft.Current.CatId),
-                 P("@usr", UserSession.CurrentUserId), P("@in", dtpCheckIn.Value.Date),
-                 P("@out", dtpCheckOut.Value.Date), P("@pickup", ReservationDraft.Current.NeedPickup),
-                 P("@total", total), P("@notes", ReservationDraft.Current.HealthNotes))
+            Dim resId As Integer = 0
+            ' Reservasi + rincian layanan harus satu transaksi; id header diambil
+            ' dari koneksi yang sama (LAST_INSERT_ID per-sesi).
+            Tx(Sub(conn, tran)
+                   resId = InsertIn(conn, tran,
+                       "INSERT INTO reservations (reservation_no, customer_id, cat_id, created_by, " &
+                       "check_in_date, check_out_date, need_pickup, status, dp_amount, total_amount, notes) " &
+                       "VALUES (@no, @cid, @cat, @usr, @in, @out, @pickup, 'Menunggu', @dp, @total, @notes)",
+                       P("@no", no), P("@cid", customerId), P("@cat", ReservationDraft.Current.CatId),
+                       P("@usr", UserSession.CurrentUserId), P("@in", dtpCheckIn.Value.Date),
+                       P("@out", dtpCheckOut.Value.Date), P("@pickup", ReservationDraft.Current.NeedPickup),
+                       P("@dp", ReservationDraft.DpAmount), P("@total", total),
+                       P("@notes", ReservationDraft.Current.HealthNotes))
 
-            Dim resId As Integer = Convert.ToInt32(Scalar("SELECT LAST_INSERT_ID()"))
-            For Each id As Integer In ReservationDraft.Current.ServiceIds
-                Dim price As Decimal = Convert.ToDecimal(Scalar("SELECT price FROM services WHERE service_id=@id", P("@id", id)))
-                Exec("INSERT INTO reservation_details (reservation_id, service_id, qty, unit_price) VALUES (@rid, @sid, @qty, @price)",
-                     P("@rid", resId), P("@sid", id), P("@qty", ReservationDraft.Current.ServiceQty(id)), P("@price", price))
-            Next
+                   For Each id As Integer In ReservationDraft.Current.ServiceIds
+                       Dim price As Decimal = Convert.ToDecimal(Scalar("SELECT price FROM services WHERE service_id=@id", P("@id", id)))
+                       ExecIn(conn, tran,
+                           "INSERT INTO reservation_details (reservation_id, service_id, qty, unit_price) VALUES (@rid, @sid, @qty, @price)",
+                           P("@rid", resId), P("@sid", id), P("@qty", ReservationDraft.Current.ServiceQty(id)), P("@price", price))
+                   Next
+
+                   ' Antrean jemput dibuat sejak reservasi; penugasan kurir menyusul saat konfirmasi.
+                   If ReservationDraft.Current.NeedPickup Then
+                       DeliveryService.CreateDelivery(conn, tran, resId, "Jemput",
+                           dtpCheckIn.Value.Date.AddHours(8), ReservationDraft.Current.Address, Nothing)
+                   End If
+               End Sub)
 
             Dim target As New FormPembayaran()
             target.ReservationNo = no
@@ -288,6 +304,8 @@ Public Class FormReservasiWizard
         Catch ex As Exception
             MessageBox.Show("Gagal mengajukan reservasi: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            btnAjukan.Enabled = True
         End Try
     End Sub
 End Class

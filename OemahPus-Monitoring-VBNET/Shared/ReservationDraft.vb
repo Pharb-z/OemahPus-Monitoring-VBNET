@@ -1,5 +1,8 @@
 ' Draft reservasi 3 langkah, tiru localStorage draftReservasi di prototipe.
 Public Class ReservationDraft
+    ' Nominal DP standar; dipakai wizard reservasi dan form pembayaran agar konsisten.
+    Public Const DpAmount As Decimal = 100000D
+
     Public Property CustomerId As Integer
     Public Property CustomerName As String = String.Empty
     Public Property Phone As String = String.Empty

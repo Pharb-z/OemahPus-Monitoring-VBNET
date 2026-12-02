@@ -9,6 +9,8 @@ Public Class FormMedisKucing
                               btnMenuPemeriksaanKucing, btnMenuReservasi, btnMenuLaporan, btnMenuAkun)
         StandardNav.Wire(Me, btnMenuDashboard, btnMenuLayanan, btnMenuCustomer,
                          btnMenuPemeriksaanKucing, btnMenuReservasi, btnMenuLaporan, btnMenuAkun, btnLogout)
+        btnUbah.Enabled = False
+        btnHapus.Enabled = False
         LoadGrid()
     End Sub
 
@@ -46,7 +48,9 @@ Public Class FormMedisKucing
 
             dgvPemeriksaan.Columns("examination_id").Visible = False
             dgvPemeriksaan.Columns("cat_id").Visible = False
-            dgvPemeriksaan.ClearSelection()
+            dgvPemeriksaan.CurrentCell = Nothing
+            PerbaruiTombol()
+            GridEmptyState.TampilkanKosong(dgvPemeriksaan, "Belum ada data pemeriksaan.")
         Catch ex As Exception
             MessageBox.Show("Gagal memuat data pemeriksaan: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
@@ -69,6 +73,16 @@ Public Class FormMedisKucing
         If v Is Nothing OrElse v Is DBNull.Value Then Return 0
         Return Convert.ToInt32(v)
     End Function
+
+    Private Sub dgvPemeriksaan_SelectionChanged(sender As Object, e As EventArgs) Handles dgvPemeriksaan.SelectionChanged
+        PerbaruiTombol()
+    End Sub
+
+    Private Sub PerbaruiTombol()
+        Dim ada As Boolean = dgvPemeriksaan.Columns.Contains("examination_id") AndAlso SelectedExamId() <> 0
+        btnUbah.Enabled = ada
+        btnHapus.Enabled = ada
+    End Sub
 
     ' Buang instance edit lama supaya tidak menumpuk form tersembunyi.
     Private Sub BukaEdit(examId As Integer)

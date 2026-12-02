@@ -7,8 +7,6 @@ Public Class FormBuatLaporan
     <System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)>
     Friend Property CatName As String = String.Empty
 
-    Private currentNo As String = String.Empty
-
     Private Sub FormBuatLaporan_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Navigator.Register("buatLaporan", Me)
         StandardNav.Wire(Me, btnMenuDashboard, btnMenuLayanan, btnMenuCustomer,
@@ -31,17 +29,7 @@ Public Class FormBuatLaporan
 
         dtpTanggal.Value = Today
         lblKucing.Text = "Kucing: " & If(String.IsNullOrWhiteSpace(CatName), "-", CatName)
-        RefreshNo()
-    End Sub
-
-    Private Sub RefreshNo()
-        Try
-            currentNo = DocNumber.NextNo("LRP")
-            lblNo.Text = "No. Laporan: " & currentNo
-        Catch ex As Exception
-            currentNo = String.Empty
-            lblNo.Text = "No. Laporan: - (" & ex.Message & ")"
-        End Try
+        lblNo.Text = "No. Laporan: (otomatis saat disimpan)"
     End Sub
 
     Private Sub btnSimpan_Click(sender As Object, e As EventArgs) Handles btnSimpan.Click
@@ -51,8 +39,7 @@ Public Class FormBuatLaporan
             Return
         End If
         Try
-            If String.IsNullOrWhiteSpace(currentNo) Then currentNo = DocNumber.NextNo("LRP")
-            Dim no As String = currentNo
+            Dim no As String = DocNumber.NextNo("LRP")
             Exec("INSERT INTO daily_reports (report_no, stay_id, reported_by, report_date, session, " &
                  "condition_status, eating_status, activity_notes) " &
                  "VALUES (@no, @stay, @by, @date, @sesi, @kondisi, @makan, @catatan)",
@@ -64,7 +51,7 @@ Public Class FormBuatLaporan
                             MessageBoxButtons.OK, MessageBoxIcon.Information)
             txtMakan.Clear()
             txtAktivitas.Clear()
-            RefreshNo()
+            lblNo.Text = "No. Laporan terakhir: " & no
         Catch ex As Exception
             MessageBox.Show("Gagal menyimpan laporan: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)

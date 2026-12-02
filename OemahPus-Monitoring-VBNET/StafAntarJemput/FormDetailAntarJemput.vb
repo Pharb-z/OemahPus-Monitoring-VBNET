@@ -4,6 +4,8 @@ Public Class FormDetailAntarJemput
     <System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)>
     Friend Property DeliveryId As Integer
 
+    Private currentStatus As String = String.Empty
+
     Private Sub FormDetailAntarJemput_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Navigator.Register("detailAntarJemput", Me)
         StandardNav.Wire(Me, btnMenuDashboard, btnMenuLayanan, btnMenuCustomer,
@@ -41,12 +43,19 @@ Public Class FormDetailAntarJemput
         txtJenis.Text = Convert.ToString(row("delivery_type"))
         txtAlamat.Text = Convert.ToString(row("address"))
         txtJadwal.Text = Convert.ToDateTime(row("schedule_at")).ToString("dd-MM-yyyy HH:mm")
-        cmbStatus.Text = Convert.ToString(row("status"))
+        currentStatus = Convert.ToString(row("status"))
+        cmbStatus.Text = currentStatus
     End Sub
 
     Private Sub btnSimpan_Click(sender As Object, e As EventArgs) Handles btnSimpan.Click
         If cmbStatus.SelectedIndex < 0 Then
             MessageBox.Show("Pilih status.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Return
+        End If
+        If (currentStatus = "Selesai" OrElse currentStatus = "Dibatalkan") AndAlso
+           cmbStatus.Text <> currentStatus Then
+            MessageBox.Show("Status '" & currentStatus & "' sudah final dan tidak bisa diubah.",
+                            "Info", MessageBoxButtons.OK, MessageBoxIcon.Information)
             Return
         End If
         Try

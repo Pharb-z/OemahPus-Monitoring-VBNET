@@ -9,6 +9,8 @@ Public Class FormKandang
                               btnMenuPemeriksaanKucing, btnMenuReservasi, btnMenuLaporan, btnMenuAkun)
         StandardNav.Wire(Me, btnMenuDashboard, btnMenuLayanan, btnMenuCustomer,
                          btnMenuPemeriksaanKucing, btnMenuReservasi, btnMenuLaporan, btnMenuAkun, btnLogout)
+        btnUbah.Enabled = False
+        btnHapus.Enabled = False
         LoadData()
     End Sub
 
@@ -29,7 +31,9 @@ Public Class FormKandang
             If dgvKandang.Columns.Contains("cage_code") Then dgvKandang.Columns("cage_code").HeaderText = "Kode Kandang"
             If dgvKandang.Columns.Contains("size_cm") Then dgvKandang.Columns("size_cm").HeaderText = "Ukuran (cm)"
             If dgvKandang.Columns.Contains("status") Then dgvKandang.Columns("status").HeaderText = "Status"
-            dgvKandang.ClearSelection()
+            dgvKandang.CurrentCell = Nothing
+            PerbaruiTombol()
+            GridEmptyState.TampilkanKosong(dgvKandang, "Belum ada data kandang.")
         Catch ex As Exception
             MessageBox.Show("Gagal memuat data kandang: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
@@ -46,6 +50,16 @@ Public Class FormKandang
         If v Is Nothing OrElse v Is DBNull.Value Then Return 0
         Return Convert.ToInt32(v)
     End Function
+
+    Private Sub dgvKandang_SelectionChanged(sender As Object, e As EventArgs) Handles dgvKandang.SelectionChanged
+        PerbaruiTombol()
+    End Sub
+
+    Private Sub PerbaruiTombol()
+        Dim ada As Boolean = dgvKandang.Columns.Contains("cage_id") AndAlso SelectedKandangId() <> 0
+        btnUbah.Enabled = ada
+        btnHapus.Enabled = ada
+    End Sub
 
     ' Buang instance edit lama supaya tidak menumpuk form tersembunyi.
     Private Sub BukaEdit(kandangId As Integer)

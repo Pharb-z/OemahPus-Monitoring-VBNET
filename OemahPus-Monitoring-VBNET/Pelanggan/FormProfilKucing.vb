@@ -11,6 +11,8 @@ Public Class FormProfilKucing
         ApplyMenuAccess(btnMenuDashboard, btnMenuProfil, btnMenuTracking,
                         btnMenuReservasiPelanggan, btnMenuRiwayat, btnMenuAkun)
         dgvKucing.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+        btnEdit.Enabled = False
+        btnHapus.Enabled = False
 
         Try
             customerId = CustomerService.EnsureCustomerId()
@@ -43,7 +45,9 @@ Public Class FormProfilKucing
         If table.Columns.Contains("birth_date") Then dgvKucing.Columns("birth_date").HeaderText = "Tanggal Lahir"
         If table.Columns.Contains("fur_color") Then dgvKucing.Columns("fur_color").HeaderText = "Warna Bulu"
         If table.Columns.Contains("notes") Then dgvKucing.Columns("notes").HeaderText = "Catatan"
-        dgvKucing.ClearSelection()
+        dgvKucing.CurrentCell = Nothing
+        PerbaruiTombol()
+        GridEmptyState.TampilkanKosong(dgvKucing, "Belum ada kucing terdaftar.")
     End Sub
 
     Private Function SelectedCatId() As Integer
@@ -52,6 +56,16 @@ Public Class FormProfilKucing
         If v Is Nothing OrElse v Is DBNull.Value Then Return 0
         Return Convert.ToInt32(v)
     End Function
+
+    Private Sub dgvKucing_SelectionChanged(sender As Object, e As EventArgs) Handles dgvKucing.SelectionChanged
+        PerbaruiTombol()
+    End Sub
+
+    Private Sub PerbaruiTombol()
+        Dim ada As Boolean = SelectedCatId() <> 0
+        btnEdit.Enabled = ada
+        btnHapus.Enabled = ada
+    End Sub
 
     ' Buang instance edit lama supaya tidak menumpuk form tersembunyi.
     Private Sub BukaEdit(catId As Integer)

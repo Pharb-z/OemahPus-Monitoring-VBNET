@@ -41,6 +41,7 @@ Public Class FormCetak
     Private Sub SetTombolAktif(aktif As Boolean)
         btnExportPdf.Enabled = aktif
         btnExportExcel.Enabled = aktif
+        btnPrint.Enabled = aktif
     End Sub
 
     ' ============================================================

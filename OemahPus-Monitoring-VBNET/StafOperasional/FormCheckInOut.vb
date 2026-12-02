@@ -15,6 +15,7 @@ Public Class FormCheckInOut
         cmbMode.Items.Add("Check Out")
         cmbMode.SelectedIndex = 0
         cmbReservasi.DropDownStyle = ComboBoxStyle.DropDownList
+        btnProses.Text = "Proses Check In"
         LoadReservations()
         lblInfo.Text = "Check In: reservasi Dikonfirmasi belum punya catatan menginap."
     End Sub
@@ -41,6 +42,10 @@ Public Class FormCheckInOut
             cmbReservasi.DataSource = table
             cmbReservasi.DisplayMember = "reservation_no"
             cmbReservasi.ValueMember = "id"
+            btnProses.Enabled = table.Rows.Count > 0
+            If table.Rows.Count = 0 Then
+                lblInfo.Text &= " (tidak ada data)"
+            End If
         Catch ex As Exception
             MessageBox.Show("Gagal memuat reservasi: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
@@ -49,6 +54,7 @@ Public Class FormCheckInOut
 
     Private Sub cmbMode_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cmbMode.SelectedIndexChanged
         If cmbMode.SelectedIndex < 0 Then Return
+        btnProses.Text = If(cmbMode.Text = "Check Out", "Proses Check Out", "Proses Check In")
         ClearInputs()
         LoadReservations()
     End Sub
@@ -67,7 +73,15 @@ Public Class FormCheckInOut
         End If
         Dim id As Integer = Convert.ToInt32(cmbReservasi.SelectedValue)
 
+        If cmbMode.Text = "Check Out" Then
+            If MessageBox.Show("Proses Check Out untuk reservasi ini?", "Konfirmasi",
+                               MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
+                Return
+            End If
+        End If
+
         Try
+            btnProses.Enabled = False
             Dim ok As Boolean
             If cmbMode.Text = "Check In" Then
                 ok = ProcessCheckIn(id)
@@ -81,6 +95,8 @@ Public Class FormCheckInOut
         Catch ex As Exception
             MessageBox.Show("Gagal memproses: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            btnProses.Enabled = cmbReservasi.Items.Count > 0
         End Try
     End Sub
 
@@ -98,21 +114,24 @@ Public Class FormCheckInOut
             Return False
         End If
 
-        Exec("INSERT INTO stay_records (reservation_id, checked_in_by, weight_kg, temperature_c, " &
-             "parasite_found, health_notes) VALUES (@rid, @by, @berat, @suhu, @parasit, @catatan)",
-             P("@rid", stayReservationId), P("@by", UserSession.CurrentUserId),
-             P("@berat", berat), P("@suhu", suhu), P("@parasit", chkParasit.Checked),
-             P("@catatan", txtCatatan.Text.Trim()))
-        Exec("UPDATE reservations SET status='CheckIn' WHERE reservation_id=@id",
-             P("@id", stayReservationId))
+        Tx(Sub(conn, tran)
+               ExecIn(conn, tran,
+                   "INSERT INTO stay_records (reservation_id, checked_in_by, weight_kg, temperature_c, " &
+                   "parasite_found, health_notes) VALUES (@rid, @by, @berat, @suhu, @parasit, @catatan)",
+                   P("@rid", stayReservationId), P("@by", UserSession.CurrentUserId),
+                   P("@berat", berat), P("@suhu", suhu), P("@parasit", chkParasit.Checked),
+                   P("@catatan", txtCatatan.Text.Trim()))
+               ExecIn(conn, tran, "UPDATE reservations SET status='CheckIn' WHERE reservation_id=@id",
+                      P("@id", stayReservationId))
 
-        Dim cage As Object = Scalar("SELECT cage_id FROM cages WHERE status='Tersedia' ORDER BY cage_id LIMIT 1")
-        If cage IsNot Nothing AndAlso cage IsNot DBNull.Value Then
-            Dim cageId As Integer = Convert.ToInt32(cage)
-            Exec("UPDATE cages SET status='Terisi' WHERE cage_id=@id", P("@id", cageId))
-            Exec("UPDATE reservations SET cage_id=@cid WHERE reservation_id=@id",
-                 P("@cid", cageId), P("@id", stayReservationId))
-        End If
+               Dim cage As Object = Scalar("SELECT cage_id FROM cages WHERE status='Tersedia' ORDER BY cage_id LIMIT 1")
+               If cage IsNot Nothing AndAlso cage IsNot DBNull.Value Then
+                   Dim cageId As Integer = Convert.ToInt32(cage)
+                   ExecIn(conn, tran, "UPDATE cages SET status='Terisi' WHERE cage_id=@id", P("@id", cageId))
+                   ExecIn(conn, tran, "UPDATE reservations SET cage_id=@cid WHERE reservation_id=@id",
+                          P("@cid", cageId), P("@id", stayReservationId))
+               End If
+           End Sub)
         MessageBox.Show("Check In berhasil.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information)
         Return True
     End Function
@@ -121,13 +140,17 @@ Public Class FormCheckInOut
         Dim cage As Object = Scalar("SELECT cage_id FROM reservations WHERE reservation_id=" &
                                     "(SELECT reservation_id FROM stay_records WHERE stay_id=@sid)",
                                     P("@sid", stayId))
-        Exec("UPDATE stay_records SET checkout_at=NOW(), checked_out_by=@by WHERE stay_id=@sid",
-             P("@by", UserSession.CurrentUserId), P("@sid", stayId))
-        Exec("UPDATE reservations SET status='Selesai' WHERE reservation_id=" &
-             "(SELECT reservation_id FROM stay_records WHERE stay_id=@sid)", P("@sid", stayId))
-        If cage IsNot Nothing AndAlso cage IsNot DBNull.Value Then
-            Exec("UPDATE cages SET status='Tersedia' WHERE cage_id=@id", P("@id", Convert.ToInt32(cage)))
-        End If
+        Tx(Sub(conn, tran)
+               ExecIn(conn, tran,
+                   "UPDATE stay_records SET checkout_at=NOW(), checked_out_by=@by WHERE stay_id=@sid",
+                   P("@by", UserSession.CurrentUserId), P("@sid", stayId))
+               ExecIn(conn, tran, "UPDATE reservations SET status='Selesai' WHERE reservation_id=" &
+                   "(SELECT reservation_id FROM stay_records WHERE stay_id=@sid)", P("@sid", stayId))
+               If cage IsNot Nothing AndAlso cage IsNot DBNull.Value Then
+                   ExecIn(conn, tran, "UPDATE cages SET status='Tersedia' WHERE cage_id=@id",
+                          P("@id", Convert.ToInt32(cage)))
+               End If
+           End Sub)
         MessageBox.Show("Check Out berhasil.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information)
         Return True
     End Function

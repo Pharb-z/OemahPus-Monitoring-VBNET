@@ -1,7 +1,8 @@
 Imports System.Windows.Forms.DataVisualization.Charting
 
 Public Class FormDashboard
-    Private isLoggingOut As Boolean = False
+    Private btnMenuKonfirmasi As Button
+    Private btnMenuVerifikasi As Button
 
     Private Sub FormDashboard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 #If DEBUG Then
@@ -17,6 +18,7 @@ Public Class FormDashboard
         StandardNav.ApplyMenu(btnMenuLayanan, btnMenuCustomer, btnMenuPemeriksaanKucing,
                               btnMenuReservasi, btnMenuLaporan)
         LoadDashboardMetrics()
+        TambahTombolStaf()
     End Sub
 
     Private Sub FormDashboard_VisibleChanged(sender As Object, e As EventArgs) Handles MyBase.VisibleChanged
@@ -162,6 +164,33 @@ Public Class FormDashboard
             P("@cid", customerKey))
     End Sub
 
+    ' Tombol aksi operasional khusus StafOperasional. Ditempatkan di area konten
+    ' karena sidebar sudah penuh; tidak menambah slot di tiap form.
+    Private Sub TambahTombolStaf()
+        If Not String.Equals(UserSession.CurrentRole, "StafOperasional", StringComparison.OrdinalIgnoreCase) Then Return
+        If btnMenuKonfirmasi IsNot Nothing Then Return
+
+        btnMenuKonfirmasi = BuatTombolAksi("Konfirmasi Reservasi", New Point(620, 24))
+        AddHandler btnMenuKonfirmasi.Click, Sub(s, e) Navigator.Go(Me, "konfirmasiReservasi", Function() New FormKonfirmasiReservasi())
+        Panel3.Controls.Add(btnMenuKonfirmasi)
+
+        btnMenuVerifikasi = BuatTombolAksi("Verifikasi Pembayaran", New Point(620, 72))
+        AddHandler btnMenuVerifikasi.Click, Sub(s, e) Navigator.Go(Me, "verifikasiPembayaran", Function() New FormVerifikasiPembayaran())
+        Panel3.Controls.Add(btnMenuVerifikasi)
+    End Sub
+
+    Private Function BuatTombolAksi(teks As String, lokasi As Point) As Button
+        Return New Button() With {
+            .Text = teks,
+            .Location = lokasi,
+            .Size = New Size(220, 40),
+            .BackColor = Color.DarkOliveGreen,
+            .ForeColor = Color.SeaShell,
+            .Font = New Font("Segoe UI", 9F, FontStyle.Bold),
+            .UseVisualStyleBackColor = False
+        }
+    End Function
+
     Private Sub dgvDashboard_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles dgvDashboard.CellFormatting
         If e.RowIndex < 0 OrElse dgvDashboard.Columns(e.ColumnIndex).Name <> "status" Then Return
         e.CellStyle.BackColor = ModuleStatus.BackColor(If(e.Value, "").ToString())
@@ -213,20 +242,17 @@ Public Class FormDashboard
     End Sub
 
     Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click
-        Dim answer = MessageBox.Show("Yakin ingin logout?", "Konfirmasi Logout",
-                                     MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-        If answer <> DialogResult.Yes Then Return
-
-        isLoggingOut = True
-        Navigator.Clear()
-        FormLogin.Show()
-        If Not Me.IsDisposed Then Me.Close()
+        SessionActions.Logout(Me)
     End Sub
 
     Private Sub FormDashboard_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
-        If Not isLoggingOut Then
-            isLoggingOut = True
-            Application.Exit()
+        If AppState.LoggingOut Then Return
+        If MessageBox.Show("Keluar dari aplikasi?", "Konfirmasi Keluar",
+                           MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
+            e.Cancel = True
+            Return
         End If
+        AppState.LoggingOut = True
+        Application.Exit()
     End Sub
 End Class

@@ -13,6 +13,7 @@ Public Class FormDailyReport
                         btnMenuPemeriksaanKucing, btnMenuReservasi, btnMenuLaporan, btnMenuAkun)
         dtpTanggal.Value = Today
         LoadData()
+        btnBuatLaporan.Enabled = False
     End Sub
 
     Private Sub LoadData()
@@ -27,6 +28,8 @@ Public Class FormDailyReport
                 "WHERE s.checkout_at IS NULL AND DATE(s.checkin_at)=@d " &
                 "ORDER BY s.checkin_at",
                 P("@d", dtpTanggal.Value.Date))
+            dgvAktif.CurrentCell = Nothing
+            GridEmptyState.TampilkanKosong(dgvAktif, "Tidak ada kucing dititipkan pada tanggal ini.")
         Catch ex As Exception
             MessageBox.Show("Gagal memuat data: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
@@ -37,12 +40,22 @@ Public Class FormDailyReport
         LoadData()
     End Sub
 
-    Private Sub dgvAktif_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvAktif.CellClick
-        If e.RowIndex < 0 OrElse e.RowIndex >= dgvAktif.Rows.Count Then Return
-        Dim row As DataGridViewRow = dgvAktif.Rows(e.RowIndex)
-        If row.Cells("stay_id").Value Is Nothing OrElse row.Cells("stay_id").Value Is DBNull.Value Then Return
+    Private Sub FormDailyReport_VisibleChanged(sender As Object, e As EventArgs) Handles MyBase.VisibleChanged
+        If Visible Then LoadData()
+    End Sub
+
+    Private Sub dgvAktif_SelectionChanged(sender As Object, e As EventArgs) Handles dgvAktif.SelectionChanged
+        Dim row As DataGridViewRow = dgvAktif.CurrentRow
+        If row Is Nothing OrElse Not dgvAktif.Columns.Contains("stay_id") OrElse
+           row.Cells("stay_id").Value Is Nothing OrElse row.Cells("stay_id").Value Is DBNull.Value Then
+            selectedStayId = 0
+            selectedCat = String.Empty
+            btnBuatLaporan.Enabled = False
+            Return
+        End If
         selectedStayId = Convert.ToInt32(row.Cells("stay_id").Value)
         selectedCat = Convert.ToString(row.Cells("cat_name").Value)
+        btnBuatLaporan.Enabled = True
     End Sub
 
     Private Sub btnBuatLaporan_Click(sender As Object, e As EventArgs) Handles btnBuatLaporan.Click

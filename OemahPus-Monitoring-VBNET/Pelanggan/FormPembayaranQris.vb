@@ -56,6 +56,15 @@ Public Class FormPembayaranQris
         lblTimer.Text = TimeSpan.FromSeconds(sisaDetik).ToString("mm\:ss")
     End Sub
 
+    Private Sub FormPembayaranQris_VisibleChanged(sender As Object, e As EventArgs) Handles MyBase.VisibleChanged
+        ' Form di-cache Navigator (Hide, bukan Close): hentikan timer saat tersembunyi.
+        If Visible Then
+            If sisaDetik > 0 Then tmr.Start()
+        Else
+            tmr.Stop()
+        End If
+    End Sub
+
     Private Sub FormPembayaranQris_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
         tmr.Stop()
         tmr.Dispose()
@@ -108,7 +117,7 @@ Public Class FormPembayaranQris
     Private Sub btnSimulasi_Click(sender As Object, e As EventArgs) Handles btnSimulasi.Click
         tmr.Stop()
         Try
-            Exec("UPDATE payments SET status='Valid' WHERE payment_no=@no", P("@no", PaymentNo))
+            Exec("UPDATE payments SET paid_at=NOW() WHERE payment_no=@no AND paid_at IS NULL", P("@no", PaymentNo))
         Catch ex As Exception
             MessageBox.Show("Gagal menandai pembayaran: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)

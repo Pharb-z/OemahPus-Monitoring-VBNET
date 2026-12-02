@@ -56,7 +56,7 @@ Public Class FormMedisEdit
             "SELECT c.cat_id, CONCAT(c.cat_name, ' - ', cu.full_name) AS cat_display " &
             "FROM cats c INNER JOIN customers cu ON c.customer_id = cu.customer_id " &
             "WHERE NOT EXISTS (SELECT 1 FROM cat_examinations ce WHERE ce.cat_id = c.cat_id) " &
-            "   OR c.cat_id = @current " &
+            "   OR c.cat_id = (SELECT cat_id FROM cat_examinations WHERE examination_id = @current) " &
             "ORDER BY c.cat_name ASC", P("@current", ExamId))
         cmbNamaKucing.DataSource = dt
         cmbNamaKucing.DisplayMember = "cat_display"

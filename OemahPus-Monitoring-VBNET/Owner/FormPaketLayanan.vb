@@ -9,6 +9,8 @@ Public Class FormDataPaketLayanan
                               btnMenuPemeriksaanKucing, btnMenuReservasi, btnMenuLaporan, btnMenuAkun)
         StandardNav.Wire(Me, btnMenuDashboard, btnMenuLayanan, btnMenuCustomer,
                          btnMenuPemeriksaanKucing, btnMenuReservasi, btnMenuLaporan, btnMenuAkun, btnLogout)
+        btnEdit.Enabled = False
+        btnHapus.Enabled = False
         SetupGrid()
     End Sub
 
@@ -47,7 +49,9 @@ Public Class FormDataPaketLayanan
             dgvLayanan.Columns("unit").HeaderText = "Satuan"
             dgvLayanan.Columns("price").DefaultCellStyle.Format = "N0"
             dgvLayanan.Columns("price").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-            dgvLayanan.ClearSelection()
+            dgvLayanan.CurrentCell = Nothing
+            PerbaruiTombol()
+            GridEmptyState.TampilkanKosong(dgvLayanan, "Belum ada layanan.")
         Catch ex As Exception
             MessageBox.Show("Gagal memuat data: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
@@ -64,6 +68,16 @@ Public Class FormDataPaketLayanan
         If v Is Nothing OrElse v Is DBNull.Value Then Return 0
         Return Convert.ToInt32(v)
     End Function
+
+    Private Sub dgvLayanan_SelectionChanged(sender As Object, e As EventArgs) Handles dgvLayanan.SelectionChanged
+        PerbaruiTombol()
+    End Sub
+
+    Private Sub PerbaruiTombol()
+        Dim ada As Boolean = dgvLayanan.Columns.Contains("service_id") AndAlso SelectedServiceId() <> 0
+        btnEdit.Enabled = ada
+        btnHapus.Enabled = ada
+    End Sub
 
     ' Buang instance edit lama supaya tidak menumpuk form tersembunyi.
     Private Sub BukaEdit(serviceId As Integer)

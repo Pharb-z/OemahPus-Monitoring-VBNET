@@ -4,7 +4,36 @@ Public Class FormLogin
     Private Sub FormLogin_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         txtPassword.UseSystemPasswordChar = True
         AcceptButton = btnLogin
+        KeyPreview = True
 
+        ' Tombol keluar aplikasi di pojok kanan atas form login.
+        Dim btnKeluar As New Button() With {
+            .Text = "Keluar",
+            .Location = New Point(1010, 30),
+            .Size = New Size(120, 40),
+            .BackColor = Color.IndianRed,
+            .ForeColor = Color.SeaShell,
+            .Font = New Font("Segoe UI", 9F, FontStyle.Bold),
+            .UseVisualStyleBackColor = False
+        }
+        AddHandler btnKeluar.Click, Sub(sender2, args) KeluarAplikasi()
+        Controls.Add(btnKeluar)
+        btnKeluar.BringToFront()
+    End Sub
+
+    ' Trigger tombol Esc untuk keluar aplikasi dari form login.
+    Private Sub FormLogin_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
+        If e.KeyCode = Keys.Escape Then
+            e.Handled = True
+            KeluarAplikasi()
+        End If
+    End Sub
+
+    Private Sub KeluarAplikasi()
+        If MessageBox.Show("Keluar dari aplikasi?", "Konfirmasi Keluar",
+                           MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.Yes Then
+            Application.Exit()
+        End If
     End Sub
 
     ' Flag logout harus di-reset begitu login tampil lagi, supaya menutup

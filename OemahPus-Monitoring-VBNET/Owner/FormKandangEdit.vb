@@ -1,3 +1,6 @@
+Imports MySql.Data.MySqlClient
+Imports System.Text.RegularExpressions
+
 ' Halaman tambah/edit kandang (pisah dari daftar, pola sama dengan layanan/kucing).
 Public Class FormKandangEdit
 
@@ -66,16 +69,37 @@ Public Class FormKandangEdit
             Return
         End If
 
+        Dim kode As String = txtKode.Text.Trim()
+        Dim ukuran As String = txtUkuran.Text.Trim()
+        If Not Regex.IsMatch(ukuran, "^\d{1,3}\s*[xX]\s*\d{1,3}$") Then
+            MessageBox.Show("Ukuran harus format PxL, contoh 100x80.", "Validasi",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtUkuran.Focus()
+            Return
+        End If
+        If Convert.ToInt32(Scalar(
+            "SELECT COUNT(*) FROM cages WHERE cage_code=@kode AND cage_id<>@id",
+            P("@kode", kode), P("@id", KandangId))) > 0 Then
+            MessageBox.Show("Kode kandang sudah dipakai.", "Validasi",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtKode.Focus()
+            Return
+        End If
+
         Try
             If IsEdit Then
                 Exec("UPDATE cages SET cage_code=@kode, size_cm=@ukuran, status=@status WHERE cage_id=@id",
-                     P("@kode", txtKode.Text.Trim()), P("@ukuran", txtUkuran.Text.Trim()),
+                     P("@kode", kode), P("@ukuran", ukuran),
                      P("@status", cboStatus.Text), P("@id", KandangId))
             Else
                 Exec("INSERT INTO cages (cage_code, size_cm, status) VALUES (@kode, @ukuran, @status)",
-                     P("@kode", txtKode.Text.Trim()), P("@ukuran", txtUkuran.Text.Trim()),
+                     P("@kode", kode), P("@ukuran", ukuran),
                      P("@status", cboStatus.Text))
             End If
+        Catch ex As MySqlException When ex.Number = 1062
+            MessageBox.Show("Kode kandang sudah dipakai.", "Validasi",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Return
         Catch ex As Exception
             MessageBox.Show("Gagal menyimpan: " & ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)

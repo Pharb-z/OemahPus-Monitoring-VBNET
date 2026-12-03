@@ -124,13 +124,17 @@ Public Class FormCheckInOut
                ExecIn(conn, tran, "UPDATE reservations SET status='CheckIn' WHERE reservation_id=@id",
                       P("@id", stayReservationId))
 
-               Dim cage As Object = Scalar("SELECT cage_id FROM cages WHERE status='Tersedia' ORDER BY cage_id LIMIT 1")
-               If cage IsNot Nothing AndAlso cage IsNot DBNull.Value Then
-                   Dim cageId As Integer = Convert.ToInt32(cage)
-                   ExecIn(conn, tran, "UPDATE cages SET status='Terisi' WHERE cage_id=@id", P("@id", cageId))
-                   ExecIn(conn, tran, "UPDATE reservations SET cage_id=@cid WHERE reservation_id=@id",
-                          P("@cid", cageId), P("@id", stayReservationId))
+               ' Wajib ada kandang kosong; kalau habis, seluruh check-in di-rollback.
+               ' FOR UPDATE mengunci baris supaya dua check-in paralel tidak ambil kandang sama.
+               Dim cage As Object = ScalarIn(conn, tran,
+                   "SELECT cage_id FROM cages WHERE status='Tersedia' ORDER BY cage_id LIMIT 1 FOR UPDATE")
+               If cage Is Nothing OrElse cage Is DBNull.Value Then
+                   Throw New InvalidOperationException("Tidak ada kandang tersedia. Check-in dibatalkan.")
                End If
+               Dim cageId As Integer = Convert.ToInt32(cage)
+               ExecIn(conn, tran, "UPDATE cages SET status='Terisi' WHERE cage_id=@id", P("@id", cageId))
+               ExecIn(conn, tran, "UPDATE reservations SET cage_id=@cid WHERE reservation_id=@id",
+                      P("@cid", cageId), P("@id", stayReservationId))
            End Sub)
         MessageBox.Show("Check In berhasil.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information)
         Return True

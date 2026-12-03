@@ -82,6 +82,15 @@ Module DatabaseHelper
         End Using
     End Function
 
+    ''' <summary>Scalar memakai koneksi/transaksi yang sudah dibuka.</summary>
+    Public Function ScalarIn(connection As MySqlConnection, transaction As MySqlTransaction,
+                             sql As String, ParamArray parameters() As MySqlParameter) As Object
+        Using command As New MySqlCommand(sql, connection, transaction)
+            If parameters IsNot Nothing Then command.Parameters.AddRange(parameters)
+            Return command.ExecuteScalar()
+        End Using
+    End Function
+
     ''' <summary>Insert memakai koneksi/transaksi yang sudah dibuka; kembalikan id baru.</summary>
     Public Function InsertIn(connection As MySqlConnection, transaction As MySqlTransaction,
                              sql As String, ParamArray parameters() As MySqlParameter) As Integer

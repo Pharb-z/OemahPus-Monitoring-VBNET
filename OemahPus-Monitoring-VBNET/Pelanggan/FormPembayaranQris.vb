@@ -115,14 +115,8 @@ Public Class FormPembayaranQris
     End Function
 
     Private Sub btnSimulasi_Click(sender As Object, e As EventArgs) Handles btnSimulasi.Click
+        ' paid_at sudah diisi saat insert (FormPembayaran); tak perlu update lagi.
         tmr.Stop()
-        Try
-            Exec("UPDATE payments SET paid_at=NOW() WHERE payment_no=@no AND paid_at IS NULL", P("@no", PaymentNo))
-        Catch ex As Exception
-            MessageBox.Show("Gagal menandai pembayaran: " & ex.Message, "Error",
-                            MessageBoxButtons.OK, MessageBoxIcon.Error)
-            Return
-        End Try
 
         Dim target As New FormPembayaranSukses()
         target.PaymentNo = PaymentNo

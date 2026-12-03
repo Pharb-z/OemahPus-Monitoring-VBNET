@@ -54,15 +54,18 @@ Public Class FormLayananEdit
 
     ' Isi ComboBox = daftar bawaan + nilai yang sudah ada di tabel services.
     Private Sub FillCombos()
-        FillCombo(cboJenis, {}, "service_type")
-        FillCombo(cboSatuan, {"Hari", "Kunjungan", "Sekali Antar", "Paket"}, "unit")
+        FillCombo(cboJenis, {},
+                  "SELECT DISTINCT service_type FROM services " &
+                  "WHERE service_type IS NOT NULL AND service_type <> '' ORDER BY service_type")
+        FillCombo(cboSatuan, {"Hari", "Kunjungan", "Sekali Antar", "Paket"},
+                  "SELECT DISTINCT unit FROM services " &
+                  "WHERE unit IS NOT NULL AND unit <> '' ORDER BY unit")
     End Sub
 
-    Private Sub FillCombo(cbo As ComboBox, defaults As String(), column As String)
+    Private Sub FillCombo(cbo As ComboBox, defaults As String(), sql As String)
         Dim current As String = cbo.Text
         Dim items As New List(Of String)(defaults)
-        Dim dt As DataTable = GetTable(
-            $"SELECT DISTINCT {column} FROM services WHERE {column} IS NOT NULL AND {column} <> '' ORDER BY {column}")
+        Dim dt As DataTable = GetTable(sql)
         For Each r As DataRow In dt.Rows
             Dim v As String = r(0).ToString()
             If Not items.Exists(Function(x) String.Equals(x, v, StringComparison.OrdinalIgnoreCase)) Then

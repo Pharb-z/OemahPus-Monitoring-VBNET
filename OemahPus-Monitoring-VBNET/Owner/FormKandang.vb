@@ -90,6 +90,12 @@ Public Class FormKandang
             Return
         End If
         Dim kode As String = dgvKandang.CurrentRow.Cells("cage_code").Value.ToString()
+        Dim status As String = Convert.ToString(dgvKandang.CurrentRow.Cells("status").Value)
+        If status = "Terisi" Then
+            MessageBox.Show("Kandang sedang terisi sehingga tidak dapat dihapus.", "Tidak dapat dihapus",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Return
+        End If
         If MessageBox.Show("Hapus kandang '" & kode & "'?", "Konfirmasi",
                            MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then Return
         Try

@@ -141,13 +141,18 @@ Public Class FormCheckInOut
     End Function
 
     Private Function ProcessCheckOut(stayId As Integer) As Boolean
-        Dim cage As Object = Scalar("SELECT cage_id FROM reservations WHERE reservation_id=" &
-                                    "(SELECT reservation_id FROM stay_records WHERE stay_id=@sid)",
-                                    P("@sid", stayId))
         Tx(Sub(conn, tran)
-               ExecIn(conn, tran,
-                   "UPDATE stay_records SET checkout_at=NOW(), checked_out_by=@by WHERE stay_id=@sid",
+               ' Baca kandang di dalam tx yang sama, kunci barisnya selama proses.
+               Dim cage As Object = ScalarIn(conn, tran,
+                   "SELECT r.cage_id FROM reservations r " &
+                   "INNER JOIN stay_records s ON r.reservation_id=s.reservation_id " &
+                   "WHERE s.stay_id=@sid FOR UPDATE",
+                   P("@sid", stayId))
+               Dim affected As Integer = ExecIn(conn, tran,
+                   "UPDATE stay_records SET checkout_at=NOW(), checked_out_by=@by " &
+                   "WHERE stay_id=@sid AND checkout_at IS NULL",
                    P("@by", UserSession.CurrentUserId), P("@sid", stayId))
+               If affected = 0 Then Throw New InvalidOperationException("Kucing ini sudah check-out.")
                ExecIn(conn, tran, "UPDATE reservations SET status='Selesai' WHERE reservation_id=" &
                    "(SELECT reservation_id FROM stay_records WHERE stay_id=@sid)", P("@sid", stayId))
                If cage IsNot Nothing AndAlso cage IsNot DBNull.Value Then

@@ -29,7 +29,7 @@ Public Class FormPembayaranSukses
         txtRincian.ReadOnly = True
 
         Dim paidAt As String = "-"
-        Dim status As String = "Valid"
+        Dim status As String = "-"
         Try
             Dim table As DataTable = GetTable(
                 "SELECT paid_at, status FROM payments WHERE payment_no=@no", P("@no", PaymentNo))
@@ -44,12 +44,13 @@ Public Class FormPembayaranSukses
             paidAt = "- (" & ex.Message & ")"
         End Try
 
+        Dim statusTampil As String = If(status = "Menunggu", "Menunggu verifikasi", status)
         txtBukti.Text = "No. Pembayaran : " & PaymentNo & Environment.NewLine &
                         "No. Reservasi  : " & ReservationNo & Environment.NewLine &
                         "Metode         : " & Method & Environment.NewLine &
                         "Tanggal        : " & paidAt & Environment.NewLine &
-                        "Status         : " & status
-        txtRincian.Text = "Nominal dibayar (DP) : Rp " & Amount.ToString("N0") & Environment.NewLine &
+                        "Status         : " & statusTampil
+        txtRincian.Text = "Nominal dibayar : Rp " & Amount.ToString("N0") & Environment.NewLine &
                           Environment.NewLine &
                           "Catatan: ini simulasi prototipe," & Environment.NewLine &
                           "bukan bukti transaksi yang sah."

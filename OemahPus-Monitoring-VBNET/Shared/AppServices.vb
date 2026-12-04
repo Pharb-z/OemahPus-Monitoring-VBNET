@@ -109,6 +109,7 @@ Module Navigator
     Public Sub Register(key As String, form As Form)
         If String.IsNullOrWhiteSpace(key) OrElse form Is Nothing Then Return
         forms(key) = form
+        GridBaca.Pasang(form)
         FormCloseGuard.Pasang(form)
     End Sub
 

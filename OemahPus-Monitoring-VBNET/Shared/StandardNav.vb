@@ -134,6 +134,66 @@ Module StandardNav
     End Sub
 End Module
 
+' Grid tampilan: kunci edit/resize/urutan kolom & baris, tapi teks panjang
+' dibungkus dan tinggi baris menyesuaikan supaya tetap terbaca.
+' Grid input (FormReservasiWizard.dgvLayanan) menimpa ReadOnly setelah Register.
+Module GridBaca
+    Public Sub Pasang(form As Form)
+        If form Is Nothing Then Return
+        For Each grid As DataGridView In SemuaGrid(form)
+            Atur(grid)
+        Next
+        ' Grid yang dibuat programatik setelah Register (mis. form konfirmasi).
+        AddHandler form.ControlAdded, Sub(s, e)
+                                          Dim grid As DataGridView = TryCast(e.Control, DataGridView)
+                                          If grid IsNot Nothing Then Atur(grid)
+                                      End Sub
+    End Sub
+
+    Private Sub Atur(grid As DataGridView)
+        If grid Is Nothing Then Return
+        grid.ReadOnly = True
+        grid.AllowUserToAddRows = False
+        grid.AllowUserToDeleteRows = False
+        grid.AllowUserToResizeColumns = False
+        grid.AllowUserToResizeRows = False
+        grid.AllowUserToOrderColumns = False
+        grid.RowHeadersVisible = False
+        grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+        grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.DisplayedCells
+        grid.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+        grid.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True
+        grid.RowTemplate.MinimumHeight = 24
+        AturKolom(grid)
+        ' Kolom dari DataSource baru muncul setelah binding.
+        RemoveHandler grid.DataBindingComplete, AddressOf SelesaiBind
+        AddHandler grid.DataBindingComplete, AddressOf SelesaiBind
+    End Sub
+
+    Private Sub AturKolom(grid As DataGridView)
+        For Each kolom As DataGridViewColumn In grid.Columns
+            kolom.SortMode = DataGridViewColumnSortMode.NotSortable
+        Next
+    End Sub
+
+    Private Sub SelesaiBind(sender As Object, e As DataGridViewBindingCompleteEventArgs)
+        Dim grid As DataGridView = TryCast(sender, DataGridView)
+        If grid IsNot Nothing Then AturKolom(grid)
+    End Sub
+
+    Private Iterator Function SemuaGrid(parent As Control) As System.Collections.Generic.IEnumerable(Of DataGridView)
+        For Each anak As Control In parent.Controls
+            Dim grid As DataGridView = TryCast(anak, DataGridView)
+            If grid IsNot Nothing Then Yield grid
+            For Each sub_ As DataGridView In SemuaGrid(anak)
+                Yield sub_
+            Next
+        Next
+    End Function
+End Module
+
 ' Overlay "Tidak ada data" di atas grid kosong. Label dibuat sekali per grid,
 ' lalu tinggal di-toggle. Dipanggil setelah DataSource di-set.
 Module GridEmptyState

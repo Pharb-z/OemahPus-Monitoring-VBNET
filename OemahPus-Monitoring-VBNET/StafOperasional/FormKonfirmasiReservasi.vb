@@ -148,6 +148,20 @@ Public Class FormKonfirmasiReservasi
         Dim ada As Boolean = dgv.CurrentRow IsNot Nothing
         btnKonfirmasi.Enabled = ada
         btnTolak.Enabled = ada
+        PerbaruiKurir()
+    End Sub
+
+    ' Kurir hanya relevan kalau reservasi minta antar jemput.
+    Private Sub PerbaruiKurir()
+        If Not dgv.Columns.Contains("need_pickup") OrElse dgv.CurrentRow Is Nothing Then
+            cmbKurir.Enabled = False
+            cmbKurir.SelectedValue = 0
+            Return
+        End If
+        Dim perluPickup As Boolean = Convert.ToInt32(dgv.CurrentRow.Cells("need_pickup").Value) = 1
+        cmbKurir.Enabled = perluPickup
+        ' Reset pilihan supaya kurir baris sebelumnya tidak terbawa.
+        cmbKurir.SelectedValue = 0
     End Sub
 
     Private Function BarisAktif() As DataGridViewRow
@@ -167,7 +181,7 @@ Public Class FormKonfirmasiReservasi
         Dim perluPickup As Boolean = Convert.ToInt32(row.Cells("need_pickup").Value) = 1
         Dim checkOut As Date = Convert.ToDateTime(row.Cells("check_out_date").Value)
         Dim alamat As String = Convert.ToString(row.Cells("address").Value)
-        Dim kurir As Object = cmbKurir.SelectedValue
+        Dim kurir As Object = If(perluPickup, cmbKurir.SelectedValue, 0)
 
         Dim dpValid As Integer = Convert.ToInt32(Scalar(
             "SELECT COUNT(*) FROM payments WHERE reservation_id=@id AND payment_type='DP' AND status='Valid'",

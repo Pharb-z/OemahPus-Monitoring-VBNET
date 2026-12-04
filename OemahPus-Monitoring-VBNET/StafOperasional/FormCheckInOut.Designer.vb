@@ -34,6 +34,10 @@ Partial Class FormCheckInOut
         Me.cmbMode = New ComboBox()
         Me.Label4 = New Label()
         Me.cmbReservasi = New ComboBox()
+        Me.lblNamaKucingCaption = New Label()
+        Me.lblNamaKucing = New Label()
+        Me.lblTanggalPemeriksaanCaption = New Label()
+        Me.lblTanggalPemeriksaan = New Label()
         Me.Label5 = New Label()
         Me.txtBerat = New TextBox()
         Me.Label6 = New Label()
@@ -217,6 +221,10 @@ Partial Class FormCheckInOut
         Me.Panel3.Controls.Add(Me.txtBerat)
         Me.Panel3.Controls.Add(Me.Label5)
         Me.Panel3.Controls.Add(Me.cmbReservasi)
+        Me.Panel3.Controls.Add(Me.lblNamaKucingCaption)
+        Me.Panel3.Controls.Add(Me.lblNamaKucing)
+        Me.Panel3.Controls.Add(Me.lblTanggalPemeriksaanCaption)
+        Me.Panel3.Controls.Add(Me.lblTanggalPemeriksaan)
         Me.Panel3.Controls.Add(Me.Label4)
         Me.Panel3.Controls.Add(Me.cmbMode)
         Me.Panel3.Controls.Add(Me.Label3)
@@ -278,12 +286,56 @@ Partial Class FormCheckInOut
         Me.cmbReservasi.Size = New Size(540, 30)
         Me.cmbReservasi.TabIndex = 17
         '
+        ' lblNamaKucingCaption
+        '
+        Me.lblNamaKucingCaption.AutoSize = False
+        Me.lblNamaKucingCaption.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Me.lblNamaKucingCaption.ForeColor = Color.DarkOliveGreen
+        Me.lblNamaKucingCaption.Location = New Point(24, 180)
+        Me.lblNamaKucingCaption.Name = "lblNamaKucingCaption"
+        Me.lblNamaKucingCaption.Size = New Size(200, 23)
+        Me.lblNamaKucingCaption.TabIndex = 27
+        Me.lblNamaKucingCaption.Text = "Nama Kucing"
+        '
+        ' lblNamaKucing
+        '
+        Me.lblNamaKucing.AutoSize = False
+        Me.lblNamaKucing.Font = New Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Me.lblNamaKucing.ForeColor = Color.DarkOliveGreen
+        Me.lblNamaKucing.Location = New Point(24, 208)
+        Me.lblNamaKucing.Name = "lblNamaKucing"
+        Me.lblNamaKucing.Size = New Size(350, 30)
+        Me.lblNamaKucing.TabIndex = 28
+        Me.lblNamaKucing.Text = "-"
+        '
+        ' lblTanggalPemeriksaanCaption
+        '
+        Me.lblTanggalPemeriksaanCaption.AutoSize = False
+        Me.lblTanggalPemeriksaanCaption.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Me.lblTanggalPemeriksaanCaption.ForeColor = Color.DarkOliveGreen
+        Me.lblTanggalPemeriksaanCaption.Location = New Point(400, 180)
+        Me.lblTanggalPemeriksaanCaption.Name = "lblTanggalPemeriksaanCaption"
+        Me.lblTanggalPemeriksaanCaption.Size = New Size(250, 23)
+        Me.lblTanggalPemeriksaanCaption.TabIndex = 29
+        Me.lblTanggalPemeriksaanCaption.Text = "Tanggal Pemeriksaan Terakhir"
+        '
+        ' lblTanggalPemeriksaan
+        '
+        Me.lblTanggalPemeriksaan.AutoSize = False
+        Me.lblTanggalPemeriksaan.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Me.lblTanggalPemeriksaan.ForeColor = Color.DarkOliveGreen
+        Me.lblTanggalPemeriksaan.Location = New Point(400, 208)
+        Me.lblTanggalPemeriksaan.Name = "lblTanggalPemeriksaan"
+        Me.lblTanggalPemeriksaan.Size = New Size(250, 30)
+        Me.lblTanggalPemeriksaan.TabIndex = 30
+        Me.lblTanggalPemeriksaan.Text = "-"
+        '
         ' Label5
         '
         Me.Label5.AutoSize = False
         Me.Label5.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Me.Label5.ForeColor = Color.DarkOliveGreen
-        Me.Label5.Location = New Point(24, 180)
+        Me.Label5.Location = New Point(24, 250)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New Size(200, 23)
         Me.Label5.TabIndex = 18
@@ -291,13 +343,15 @@ Partial Class FormCheckInOut
         '
         ' txtBerat
         '
-        Me.txtBerat.BackColor = Color.White
+        Me.txtBerat.BackColor = Color.Gainsboro
         Me.txtBerat.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Me.txtBerat.ForeColor = Color.DarkOliveGreen
-        Me.txtBerat.Location = New Point(24, 208)
+        Me.txtBerat.Location = New Point(24, 278)
         Me.txtBerat.Name = "txtBerat"
+        Me.txtBerat.ReadOnly = True
         Me.txtBerat.Size = New Size(180, 30)
         Me.txtBerat.TabIndex = 19
+        Me.txtBerat.TabStop = False
         Me.txtBerat.Text = ""
         '
         ' Label6
@@ -305,7 +359,7 @@ Partial Class FormCheckInOut
         Me.Label6.AutoSize = False
         Me.Label6.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Me.Label6.ForeColor = Color.DarkOliveGreen
-        Me.Label6.Location = New Point(230, 180)
+        Me.Label6.Location = New Point(230, 250)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New Size(200, 23)
         Me.Label6.TabIndex = 20
@@ -313,25 +367,29 @@ Partial Class FormCheckInOut
         '
         ' txtSuhu
         '
-        Me.txtSuhu.BackColor = Color.White
+        Me.txtSuhu.BackColor = Color.Gainsboro
         Me.txtSuhu.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Me.txtSuhu.ForeColor = Color.DarkOliveGreen
-        Me.txtSuhu.Location = New Point(230, 208)
+        Me.txtSuhu.Location = New Point(230, 278)
         Me.txtSuhu.Name = "txtSuhu"
+        Me.txtSuhu.ReadOnly = True
         Me.txtSuhu.Size = New Size(180, 30)
         Me.txtSuhu.TabIndex = 21
+        Me.txtSuhu.TabStop = False
         Me.txtSuhu.Text = ""
         '
         ' chkParasit
         '
         Me.chkParasit.AutoSize = True
         Me.chkParasit.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Me.chkParasit.Enabled = False
         Me.chkParasit.ForeColor = Color.DarkOliveGreen
-        Me.chkParasit.Location = New Point(440, 208)
+        Me.chkParasit.Location = New Point(440, 278)
         Me.chkParasit.Name = "chkParasit"
-        Me.chkParasit.Size = New Size(200, 24)
+        Me.chkParasit.Size = New Size(260, 24)
         Me.chkParasit.TabIndex = 22
-        Me.chkParasit.Text = "Ada parasit"
+        Me.chkParasit.TabStop = False
+        Me.chkParasit.Text = "Temuan parasit: -"
         Me.chkParasit.UseVisualStyleBackColor = True
         '
         ' Label7
@@ -339,7 +397,7 @@ Partial Class FormCheckInOut
         Me.Label7.AutoSize = False
         Me.Label7.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Me.Label7.ForeColor = Color.DarkOliveGreen
-        Me.Label7.Location = New Point(24, 260)
+        Me.Label7.Location = New Point(24, 320)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New Size(280, 23)
         Me.Label7.TabIndex = 23
@@ -347,13 +405,17 @@ Partial Class FormCheckInOut
         '
         ' txtCatatan
         '
-        Me.txtCatatan.BackColor = Color.White
+        Me.txtCatatan.BackColor = Color.Gainsboro
         Me.txtCatatan.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Me.txtCatatan.ForeColor = Color.DarkOliveGreen
-        Me.txtCatatan.Location = New Point(24, 288)
+        Me.txtCatatan.Location = New Point(24, 348)
+        Me.txtCatatan.Multiline = True
         Me.txtCatatan.Name = "txtCatatan"
-        Me.txtCatatan.Size = New Size(620, 90)
+        Me.txtCatatan.ReadOnly = True
+        Me.txtCatatan.ScrollBars = ScrollBars.Vertical
+        Me.txtCatatan.Size = New Size(620, 70)
         Me.txtCatatan.TabIndex = 24
+        Me.txtCatatan.TabStop = False
         Me.txtCatatan.Text = ""
         '
         ' lblInfo
@@ -361,9 +423,9 @@ Partial Class FormCheckInOut
         Me.lblInfo.AutoSize = False
         Me.lblInfo.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Me.lblInfo.ForeColor = Color.DarkOliveGreen
-        Me.lblInfo.Location = New Point(24, 392)
+        Me.lblInfo.Location = New Point(24, 422)
         Me.lblInfo.Name = "lblInfo"
-        Me.lblInfo.Size = New Size(620, 30)
+        Me.lblInfo.Size = New Size(620, 24)
         Me.lblInfo.TabIndex = 25
         Me.lblInfo.Text = ""
         '
@@ -422,6 +484,10 @@ Partial Class FormCheckInOut
     Friend WithEvents cmbMode As ComboBox
     Friend WithEvents Label4 As Label
     Friend WithEvents cmbReservasi As ComboBox
+    Friend WithEvents lblNamaKucingCaption As Label
+    Friend WithEvents lblNamaKucing As Label
+    Friend WithEvents lblTanggalPemeriksaanCaption As Label
+    Friend WithEvents lblTanggalPemeriksaan As Label
     Friend WithEvents Label5 As Label
     Friend WithEvents txtBerat As TextBox
     Friend WithEvents Label6 As Label

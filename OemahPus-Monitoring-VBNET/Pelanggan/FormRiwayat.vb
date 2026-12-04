@@ -3,7 +3,7 @@ Imports System.Data
 Public Class FormRiwayat
 
     Private ReadOnly btnBatalkan As New Button()
-    Private ReadOnly btnPelunasan As New Button()
+    Private ReadOnly btnBayar As New Button()
 
     Private Sub FormRiwayat_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Navigator.Register("riwayat", Me)
@@ -11,7 +11,7 @@ Public Class FormRiwayat
                           btnMenuReservasiPelanggan, btnMenuRiwayat, btnMenuAkun, btnLogout)
         ApplyMenuAccess(btnMenuDashboard, btnMenuProfil, btnMenuTracking,
                         btnMenuReservasiPelanggan, btnMenuRiwayat, btnMenuAkun)
-        SiapkanTombolBatalkan()
+        SiapkanTombolAksi()
         LoadData()
     End Sub
 
@@ -27,7 +27,7 @@ Public Class FormRiwayat
             End If
             dgvReservasi.CurrentCell = Nothing
             PerbaruiTombolBatalkan()
-            PerbaruiTombolPelunasan()
+            PerbaruiTombolBayar()
 
             dgvPembayaran.DataSource = GetTable(
                 "SELECT p.payment_no, r.reservation_no, p.method, p.amount, p.status, p.paid_at " &
@@ -56,7 +56,7 @@ Public Class FormRiwayat
         ColorStatus(dgvPembayaran, e)
     End Sub
 
-    Private Sub SiapkanTombolBatalkan()
+    Private Sub SiapkanTombolAksi()
         If Panel2.Controls.Contains(btnBatalkan) Then Return
         btnBatalkan.Text = "Batalkan Reservasi"
         btnBatalkan.BackColor = Color.IndianRed
@@ -70,17 +70,18 @@ Public Class FormRiwayat
         AddHandler btnBatalkan.Click, AddressOf btnBatalkan_Click
         Panel2.Controls.Add(btnBatalkan)
 
-        btnPelunasan.Text = "Bayar Pelunasan"
-        btnPelunasan.BackColor = Color.MediumSeaGreen
-        btnPelunasan.ForeColor = Color.SeaShell
-        btnPelunasan.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
-        btnPelunasan.Location = New Point(520, 24)
-        btnPelunasan.Size = New Size(170, 40)
-        btnPelunasan.UseVisualStyleBackColor = False
-        btnPelunasan.Enabled = False
-        AddHandler dgvReservasi.SelectionChanged, Sub(s, e) PerbaruiTombolPelunasan()
-        AddHandler btnPelunasan.Click, AddressOf btnPelunasan_Click
-        Panel2.Controls.Add(btnPelunasan)
+        ' Satu tombol untuk semua tahap: bayar DP, bayar ulang DP, atau pelunasan.
+        btnBayar.Text = "Bayar"
+        btnBayar.BackColor = Color.MediumSeaGreen
+        btnBayar.ForeColor = Color.SeaShell
+        btnBayar.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        btnBayar.Location = New Point(520, 24)
+        btnBayar.Size = New Size(170, 40)
+        btnBayar.UseVisualStyleBackColor = False
+        btnBayar.Enabled = False
+        AddHandler dgvReservasi.SelectionChanged, Sub(s, e) PerbaruiTombolBayar()
+        AddHandler btnBayar.Click, AddressOf btnBayar_Click
+        Panel2.Controls.Add(btnBayar)
     End Sub
 
     Private Sub PerbaruiTombolBatalkan()
@@ -134,7 +135,7 @@ Public Class FormRiwayat
         End Try
     End Sub
 
-    ' --- Pelunasan (sisa setelah DP divalidasi) ---
+    ' --- Pembayaran: DP, bayar ulang DP, dan pelunasan ---
 
     Private Function SisaTagihan(reservationId As Integer) As Decimal
         Dim o As Object = Scalar(
@@ -157,40 +158,64 @@ Public Class FormRiwayat
             P("@id", reservationId))) > 0
     End Function
 
+    Private Function AdaDpTidakValid(reservationId As Integer) As Boolean
+        Return Convert.ToInt32(Scalar(
+            "SELECT COUNT(*) FROM payments WHERE reservation_id=@id AND payment_type='DP' AND status='Tidak Valid'",
+            P("@id", reservationId))) > 0
+    End Function
+
     Private Function ReservasiTerpilih() As DataGridViewRow
         Dim row As DataGridViewRow = dgvReservasi.CurrentRow
         If row Is Nothing OrElse row.Cells("reservation_id").Value Is Nothing Then Return Nothing
         Return row
     End Function
 
-    Private Sub PerbaruiTombolPelunasan()
-        btnPelunasan.Enabled = False
+    ' Tombol bayar mengikuti tahap pembayaran reservasi:
+    ' belum ada DP -> Bayar DP; DP Tidak Valid -> Bayar Ulang DP;
+    ' DP Valid & ada sisa -> Bayar Pelunasan; ada yang Menunggu -> tunggu verifikasi.
+    Private Sub PerbaruiTombolBayar()
+        btnBayar.Enabled = False
+        btnBayar.Text = "Bayar"
         Dim row As DataGridViewRow = ReservasiTerpilih()
         If row Is Nothing Then Return
         Dim status As String = Convert.ToString(row.Cells("status").Value)
         If status = "Dibatalkan" OrElse status = "Ditolak" Then Return
         Dim id As Integer = Convert.ToInt32(row.Cells("reservation_id").Value)
-        ' Pelunasan hanya setelah DP Valid dan tidak ada pembayaran menunggu verifikasi.
-        If Not DpSudahValid(id) Then Return
-        If AdaPembayaranMenunggu(id) Then Return
-        If SisaTagihan(id) <= 0 Then Return
-        btnPelunasan.Enabled = True
+
+        If AdaPembayaranMenunggu(id) Then
+            btnBayar.Text = "Menunggu Verifikasi"
+            Return
+        End If
+
+        If Not DpSudahValid(id) Then
+            btnBayar.Text = If(AdaDpTidakValid(id), "Bayar Ulang DP", "Bayar DP")
+            btnBayar.Enabled = True
+            Return
+        End If
+
+        If SisaTagihan(id) <= 0 Then
+            btnBayar.Text = "Lunas"
+            Return
+        End If
+
+        btnBayar.Text = "Bayar Pelunasan"
+        btnBayar.Enabled = True
     End Sub
 
-    Private Sub btnPelunasan_Click(sender As Object, e As EventArgs)
+    Private Sub btnBayar_Click(sender As Object, e As EventArgs)
         Dim row As DataGridViewRow = ReservasiTerpilih()
         If row Is Nothing Then
             MessageBox.Show("Pilih reservasi terlebih dahulu.", "Validasi",
                             MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Return
         End If
-        Dim id As Integer = Convert.ToInt32(row.Cells("reservation_id").Value)
-        Dim sisa As Decimal = SisaTagihan(id)
-        If sisa <= 0 Then
-            MessageBox.Show("Tidak ada sisa tagihan.", "Info",
+        Dim status As String = Convert.ToString(row.Cells("status").Value)
+        If status = "Dibatalkan" OrElse status = "Ditolak" Then
+            MessageBox.Show("Reservasi berstatus " & status & " tidak bisa dibayar.", "Info",
                             MessageBoxButtons.OK, MessageBoxIcon.Information)
             Return
         End If
+        Dim id As Integer = Convert.ToInt32(row.Cells("reservation_id").Value)
         If AdaPembayaranMenunggu(id) Then
             MessageBox.Show("Masih ada pembayaran menunggu verifikasi.", "Info",
                             MessageBoxButtons.OK, MessageBoxIcon.Information)
@@ -199,8 +224,20 @@ Public Class FormRiwayat
 
         Dim target As New FormPembayaran()
         target.ReservationNo = Convert.ToString(row.Cells("reservation_no").Value)
-        target.Amount = sisa
-        target.PaymentType = "Pelunasan"
+        If DpSudahValid(id) Then
+            Dim sisa As Decimal = SisaTagihan(id)
+            If sisa <= 0 Then
+                MessageBox.Show("Tidak ada sisa tagihan.", "Info",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information)
+                Return
+            End If
+            target.PaymentType = "Pelunasan"
+            target.Amount = sisa
+        Else
+            ' FormPembayaran membatasi DP ke ReservationDraft.DpAmount, jadi kirim total.
+            target.PaymentType = "DP"
+            target.Amount = Convert.ToDecimal(row.Cells("total_amount").Value)
+        End If
         Navigator.GoWithInstance(Me, "pembayaran", target, String.Empty)
     End Sub
 

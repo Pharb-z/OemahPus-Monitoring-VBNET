@@ -105,12 +105,14 @@ Public Class FormPembayaranQris
     End Sub
 
     ' Hash stabil (GetHashCode string tak deterministik antar proses).
+    ' Akumulasi pakai Long: seed * 31 bisa melewati batas Integer sebelum di-mask.
     Private Function SeedStabil(s As String) As Integer
-        Dim seed As Integer = 7
-        If String.IsNullOrEmpty(s) Then Return seed
+        Dim hash As Long = 7
+        If String.IsNullOrEmpty(s) Then Return 7
         For Each ch As Char In s
-            seed = (seed * 31 + AscW(ch)) And &H7FFFFFFF
+            hash = (hash * 31 + AscW(ch)) And &H7FFFFFFFL
         Next
+        Dim seed As Integer = CInt(hash)
         Return If(seed = 0, 7, seed)
     End Function
 

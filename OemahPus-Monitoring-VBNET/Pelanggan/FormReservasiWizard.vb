@@ -310,4 +310,8 @@ Public Class FormReservasiWizard
             btnAjukan.Enabled = True
         End Try
     End Sub
+
+    Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click
+
+    End Sub
 End Class

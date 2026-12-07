@@ -15,569 +15,554 @@ Partial Class FormReservasiWizard
 
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container()
-        Me.Panel1 = New Panel()
-        Me.Label1 = New Label()
-        Me.btnMenuDashboard = New Button()
-        Me.btnMenuProfil = New Button()
-        Me.btnMenuTracking = New Button()
-        Me.btnMenuReservasiPelanggan = New Button()
-        Me.btnMenuRiwayat = New Button()
-        Me.btnMenuAkun = New Button()
-        Me.btnLogout = New Button()
-        Me.Panel2 = New Panel()
-        Me.Label2 = New Label()
-        Me.Panel3 = New Panel()
-        Me.pnlCard = New Panel()
-        Me.lblStep1 = New Label()
-        Me.Label3 = New Label()
-        Me.txtNamaPemesan = New TextBox()
-        Me.Label4 = New Label()
-        Me.txtTelepon = New TextBox()
-        Me.Label5 = New Label()
-        Me.txtAlamat = New TextBox()
-        Me.Label6 = New Label()
-        Me.txtCatatan = New TextBox()
-        Me.Label7 = New Label()
-        Me.cmbKucing = New ComboBox()
-        Me.chkPickup = New CheckBox()
-        Me.btnNext1 = New Button()
-        Me.lblStep2 = New Label()
-        Me.dgvLayanan = New DataGridView()
-        Me.lblTotal2 = New Label()
-        Me.btnBack2 = New Button()
-        Me.btnNext2 = New Button()
-        Me.lblStep3 = New Label()
-        Me.Label8 = New Label()
-        Me.dtpCheckIn = New DateTimePicker()
-        Me.Label9 = New Label()
-        Me.dtpCheckOut = New DateTimePicker()
-        Me.Label10 = New Label()
-        Me.txtRingkasan = New TextBox()
-        Me.btnBack3 = New Button()
-        Me.btnAjukan = New Button()
-        Me.Panel1.SuspendLayout()
-        Me.Panel2.SuspendLayout()
-        Me.Panel3.SuspendLayout()
-        CType(Me.dgvLayanan, ComponentModel.ISupportInitialize).BeginInit()
-        Me.SuspendLayout()
-        '
+        Panel1 = New Panel()
+        btnLogout = New Button()
+        btnMenuAkun = New Button()
+        btnMenuRiwayat = New Button()
+        btnMenuReservasiPelanggan = New Button()
+        btnMenuProfil = New Button()
+        btnMenuTracking = New Button()
+        btnMenuDashboard = New Button()
+        Label1 = New Label()
+        Panel2 = New Panel()
+        Label2 = New Label()
+        Panel3 = New Panel()
+        txtRingkasan = New TextBox()
+        Label10 = New Label()
+        dtpCheckOut = New DateTimePicker()
+        Label9 = New Label()
+        dtpCheckIn = New DateTimePicker()
+        Label8 = New Label()
+        lblStep3 = New Label()
+        lblTotal2 = New Label()
+        dgvLayanan = New DataGridView()
+        lblStep2 = New Label()
+        btnNext1 = New Button()
+        chkPickup = New CheckBox()
+        cmbKucing = New ComboBox()
+        Label7 = New Label()
+        txtCatatan = New TextBox()
+        Label6 = New Label()
+        txtAlamat = New TextBox()
+        Label5 = New Label()
+        txtTelepon = New TextBox()
+        Label4 = New Label()
+        txtNamaPemesan = New TextBox()
+        Label3 = New Label()
+        lblStep1 = New Label()
+        pnlCard = New Panel()
+        btnAjukan = New Button()
+        btnBack3 = New Button()
+        btnBack2 = New Button()
+        btnNext2 = New Button()
+        Panel1.SuspendLayout()
+        Panel2.SuspendLayout()
+        Panel3.SuspendLayout()
+        CType(dgvLayanan, ComponentModel.ISupportInitialize).BeginInit()
+        pnlCard.SuspendLayout()
+        SuspendLayout()
+        ' 
         ' Panel1
-        '
-        Me.Panel1.BackColor = Color.SeaShell
-        Me.Panel1.Controls.Add(Me.btnLogout)
-        Me.Panel1.Controls.Add(Me.btnMenuAkun)
-        Me.Panel1.Controls.Add(Me.btnMenuRiwayat)
-        Me.Panel1.Controls.Add(Me.btnMenuReservasiPelanggan)
-        Me.Panel1.Controls.Add(Me.btnMenuProfil)
-        Me.Panel1.Controls.Add(Me.btnMenuTracking)
-        Me.Panel1.Controls.Add(Me.btnMenuDashboard)
-        Me.Panel1.Controls.Add(Me.Label1)
-        Me.Panel1.Location = New Point(10, 10)
-        Me.Panel1.Margin = New Padding(2)
-        Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New Size(246, 638)
-        Me.Panel1.TabIndex = 0
-        '
-        ' Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New Font("Snap ITC", 36F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Me.Label1.ForeColor = Color.Plum
-        Me.Label1.Location = New Point(29, 50)
-        Me.Label1.Margin = New Padding(2, 0, 2, 0)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New Size(181, 77)
-        Me.Label1.TabIndex = 1
-        Me.Label1.Text = "OMI"
-        '
-        ' btnMenuDashboard
-        '
-        Me.btnMenuDashboard.BackColor = Color.Plum
-        Me.btnMenuDashboard.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.btnMenuDashboard.ForeColor = Color.SeaShell
-        Me.btnMenuDashboard.Location = New Point(38, 160)
-        Me.btnMenuDashboard.Margin = New Padding(2)
-        Me.btnMenuDashboard.Name = "btnMenuDashboard"
-        Me.btnMenuDashboard.Size = New Size(165, 37)
-        Me.btnMenuDashboard.TabIndex = 2
-        Me.btnMenuDashboard.Text = "Dashboard"
-        Me.btnMenuDashboard.UseVisualStyleBackColor = False
-        '
-        ' btnMenuProfil
-        '
-        Me.btnMenuProfil.BackColor = Color.Plum
-        Me.btnMenuProfil.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.btnMenuProfil.ForeColor = Color.DarkOliveGreen
-        Me.btnMenuProfil.Location = New Point(38, 220)
-        Me.btnMenuProfil.Margin = New Padding(2)
-        Me.btnMenuProfil.Name = "btnMenuProfil"
-        Me.btnMenuProfil.Size = New Size(165, 37)
-        Me.btnMenuProfil.TabIndex = 3
-        Me.btnMenuProfil.Text = "Profil Kucing"
-        Me.btnMenuProfil.UseVisualStyleBackColor = False
-        '
-        ' btnMenuTracking
-        '
-        Me.btnMenuTracking.BackColor = Color.Plum
-        Me.btnMenuTracking.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.btnMenuTracking.ForeColor = Color.SeaShell
-        Me.btnMenuTracking.Location = New Point(38, 280)
-        Me.btnMenuTracking.Margin = New Padding(2)
-        Me.btnMenuTracking.Name = "btnMenuTracking"
-        Me.btnMenuTracking.Size = New Size(165, 37)
-        Me.btnMenuTracking.TabIndex = 4
-        Me.btnMenuTracking.Text = "Pet Tracking"
-        Me.btnMenuTracking.UseVisualStyleBackColor = False
-        '
-        ' btnMenuReservasiPelanggan
-        '
-        Me.btnMenuReservasiPelanggan.BackColor = Color.Plum
-        Me.btnMenuReservasiPelanggan.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.btnMenuReservasiPelanggan.ForeColor = Color.SeaShell
-        Me.btnMenuReservasiPelanggan.Location = New Point(38, 340)
-        Me.btnMenuReservasiPelanggan.Margin = New Padding(2)
-        Me.btnMenuReservasiPelanggan.Name = "btnMenuReservasiPelanggan"
-        Me.btnMenuReservasiPelanggan.Size = New Size(165, 37)
-        Me.btnMenuReservasiPelanggan.TabIndex = 5
-        Me.btnMenuReservasiPelanggan.Text = "Reservasi"
-        Me.btnMenuReservasiPelanggan.UseVisualStyleBackColor = False
-        '
-        ' btnMenuRiwayat
-        '
-        Me.btnMenuRiwayat.BackColor = Color.Plum
-        Me.btnMenuRiwayat.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.btnMenuRiwayat.ForeColor = Color.SeaShell
-        Me.btnMenuRiwayat.Location = New Point(38, 400)
-        Me.btnMenuRiwayat.Margin = New Padding(2)
-        Me.btnMenuRiwayat.Name = "btnMenuRiwayat"
-        Me.btnMenuRiwayat.Size = New Size(165, 37)
-        Me.btnMenuRiwayat.TabIndex = 6
-        Me.btnMenuRiwayat.Text = "Riwayat"
-        Me.btnMenuRiwayat.UseVisualStyleBackColor = False
-        '
-        ' btnMenuAkun
-        '
-        Me.btnMenuAkun.BackColor = Color.Plum
-        Me.btnMenuAkun.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.btnMenuAkun.ForeColor = Color.SeaShell
-        Me.btnMenuAkun.Location = New Point(38, 460)
-        Me.btnMenuAkun.Margin = New Padding(2)
-        Me.btnMenuAkun.Name = "btnMenuAkun"
-        Me.btnMenuAkun.Size = New Size(165, 37)
-        Me.btnMenuAkun.TabIndex = 7
-        Me.btnMenuAkun.Text = "Akun Saya"
-        Me.btnMenuAkun.UseVisualStyleBackColor = False
-        '
+        ' 
+        Panel1.BackColor = Color.SeaShell
+        Panel1.Controls.Add(btnLogout)
+        Panel1.Controls.Add(btnMenuAkun)
+        Panel1.Controls.Add(btnMenuRiwayat)
+        Panel1.Controls.Add(btnMenuReservasiPelanggan)
+        Panel1.Controls.Add(btnMenuProfil)
+        Panel1.Controls.Add(btnMenuTracking)
+        Panel1.Controls.Add(btnMenuDashboard)
+        Panel1.Controls.Add(Label1)
+        Panel1.Location = New Point(10, 10)
+        Panel1.Margin = New Padding(2)
+        Panel1.Name = "Panel1"
+        Panel1.Size = New Size(246, 638)
+        Panel1.TabIndex = 0
+        ' 
         ' btnLogout
-        '
-        Me.btnLogout.BackColor = Color.Plum
-        Me.btnLogout.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.btnLogout.ForeColor = Color.SeaShell
-        Me.btnLogout.Location = New Point(38, 520)
-        Me.btnLogout.Margin = New Padding(2)
-        Me.btnLogout.Name = "btnLogout"
-        Me.btnLogout.Size = New Size(165, 37)
-        Me.btnLogout.TabIndex = 8
-        Me.btnLogout.Text = "Logout"
-        Me.btnLogout.UseVisualStyleBackColor = False
-        '
+        ' 
+        btnLogout.BackColor = Color.Plum
+        btnLogout.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnLogout.ForeColor = Color.SeaShell
+        btnLogout.Location = New Point(38, 520)
+        btnLogout.Margin = New Padding(2)
+        btnLogout.Name = "btnLogout"
+        btnLogout.Size = New Size(165, 37)
+        btnLogout.TabIndex = 8
+        btnLogout.Text = "Logout"
+        btnLogout.UseVisualStyleBackColor = False
+        ' 
+        ' btnMenuAkun
+        ' 
+        btnMenuAkun.BackColor = Color.Plum
+        btnMenuAkun.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnMenuAkun.ForeColor = Color.SeaShell
+        btnMenuAkun.Location = New Point(38, 460)
+        btnMenuAkun.Margin = New Padding(2)
+        btnMenuAkun.Name = "btnMenuAkun"
+        btnMenuAkun.Size = New Size(165, 37)
+        btnMenuAkun.TabIndex = 7
+        btnMenuAkun.Text = "Akun Saya"
+        btnMenuAkun.UseVisualStyleBackColor = False
+        ' 
+        ' btnMenuRiwayat
+        ' 
+        btnMenuRiwayat.BackColor = Color.Plum
+        btnMenuRiwayat.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnMenuRiwayat.ForeColor = Color.SeaShell
+        btnMenuRiwayat.Location = New Point(38, 400)
+        btnMenuRiwayat.Margin = New Padding(2)
+        btnMenuRiwayat.Name = "btnMenuRiwayat"
+        btnMenuRiwayat.Size = New Size(165, 37)
+        btnMenuRiwayat.TabIndex = 6
+        btnMenuRiwayat.Text = "Riwayat"
+        btnMenuRiwayat.UseVisualStyleBackColor = False
+        ' 
+        ' btnMenuReservasiPelanggan
+        ' 
+        btnMenuReservasiPelanggan.BackColor = Color.Plum
+        btnMenuReservasiPelanggan.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnMenuReservasiPelanggan.ForeColor = Color.DarkOliveGreen
+        btnMenuReservasiPelanggan.Location = New Point(38, 340)
+        btnMenuReservasiPelanggan.Margin = New Padding(2)
+        btnMenuReservasiPelanggan.Name = "btnMenuReservasiPelanggan"
+        btnMenuReservasiPelanggan.Size = New Size(165, 37)
+        btnMenuReservasiPelanggan.TabIndex = 5
+        btnMenuReservasiPelanggan.Text = "Reservasi"
+        btnMenuReservasiPelanggan.UseVisualStyleBackColor = False
+        ' 
+        ' btnMenuProfil
+        ' 
+        btnMenuProfil.BackColor = Color.Plum
+        btnMenuProfil.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnMenuProfil.ForeColor = Color.SeaShell
+        btnMenuProfil.Location = New Point(38, 220)
+        btnMenuProfil.Margin = New Padding(2)
+        btnMenuProfil.Name = "btnMenuProfil"
+        btnMenuProfil.Size = New Size(165, 37)
+        btnMenuProfil.TabIndex = 3
+        btnMenuProfil.Text = "Profil Kucing"
+        btnMenuProfil.UseVisualStyleBackColor = False
+        ' 
+        ' btnMenuTracking
+        ' 
+        btnMenuTracking.BackColor = Color.Plum
+        btnMenuTracking.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnMenuTracking.ForeColor = Color.SeaShell
+        btnMenuTracking.Location = New Point(38, 280)
+        btnMenuTracking.Margin = New Padding(2)
+        btnMenuTracking.Name = "btnMenuTracking"
+        btnMenuTracking.Size = New Size(165, 37)
+        btnMenuTracking.TabIndex = 4
+        btnMenuTracking.Text = "Pet Tracking"
+        btnMenuTracking.UseVisualStyleBackColor = False
+        ' 
+        ' btnMenuDashboard
+        ' 
+        btnMenuDashboard.BackColor = Color.Plum
+        btnMenuDashboard.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnMenuDashboard.ForeColor = Color.SeaShell
+        btnMenuDashboard.Location = New Point(38, 160)
+        btnMenuDashboard.Margin = New Padding(2)
+        btnMenuDashboard.Name = "btnMenuDashboard"
+        btnMenuDashboard.Size = New Size(165, 37)
+        btnMenuDashboard.TabIndex = 2
+        btnMenuDashboard.Text = "Dashboard"
+        btnMenuDashboard.UseVisualStyleBackColor = False
+        ' 
+        ' Label1
+        ' 
+        Label1.AutoSize = True
+        Label1.Font = New Font("Snap ITC", 36F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label1.ForeColor = Color.Plum
+        Label1.Location = New Point(29, 50)
+        Label1.Margin = New Padding(2, 0, 2, 0)
+        Label1.Name = "Label1"
+        Label1.Size = New Size(181, 77)
+        Label1.TabIndex = 1
+        Label1.Text = "OMI"
+        ' 
         ' Panel2
-        '
-        Me.Panel2.BackColor = Color.LightGoldenrodYellow
-        Me.Panel2.Controls.Add(Me.Label2)
-        Me.Panel2.Location = New Point(256, 10)
-        Me.Panel2.Margin = New Padding(2)
-        Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New Size(890, 84)
-        Me.Panel2.TabIndex = 9
-        '
+        ' 
+        Panel2.BackColor = Color.LightGoldenrodYellow
+        Panel2.Controls.Add(Label2)
+        Panel2.Location = New Point(256, 10)
+        Panel2.Margin = New Padding(2)
+        Panel2.Name = "Panel2"
+        Panel2.Size = New Size(890, 84)
+        Panel2.TabIndex = 9
+        ' 
         ' Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Font = New Font("Segoe UI", 20F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.Label2.ForeColor = Color.DarkOliveGreen
-        Me.Label2.Location = New Point(16, 16)
-        Me.Label2.Margin = New Padding(2, 0, 2, 0)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New Size(400, 46)
-        Me.Label2.TabIndex = 10
-        Me.Label2.Text = "Reservasi"
-        '
+        ' 
+        Label2.AutoSize = True
+        Label2.Font = New Font("Segoe UI", 20F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label2.ForeColor = Color.DarkOliveGreen
+        Label2.Location = New Point(16, 16)
+        Label2.Margin = New Padding(2, 0, 2, 0)
+        Label2.Name = "Label2"
+        Label2.Size = New Size(167, 46)
+        Label2.TabIndex = 10
+        Label2.Text = "Reservasi"
+        ' 
         ' Panel3
-        '
-        Me.Panel3.BackColor = Color.Thistle
-        Me.Panel3.Controls.Add(Me.btnAjukan)
-        Me.Panel3.Controls.Add(Me.btnBack3)
-        Me.Panel3.Controls.Add(Me.txtRingkasan)
-        Me.Panel3.Controls.Add(Me.Label10)
-        Me.Panel3.Controls.Add(Me.dtpCheckOut)
-        Me.Panel3.Controls.Add(Me.Label9)
-        Me.Panel3.Controls.Add(Me.dtpCheckIn)
-        Me.Panel3.Controls.Add(Me.Label8)
-        Me.Panel3.Controls.Add(Me.lblStep3)
-        Me.Panel3.Controls.Add(Me.btnNext2)
-        Me.Panel3.Controls.Add(Me.btnBack2)
-        Me.Panel3.Controls.Add(Me.lblTotal2)
-        Me.Panel3.Controls.Add(Me.dgvLayanan)
-        Me.Panel3.Controls.Add(Me.lblStep2)
-        Me.Panel3.Controls.Add(Me.btnNext1)
-        Me.Panel3.Controls.Add(Me.chkPickup)
-        Me.Panel3.Controls.Add(Me.cmbKucing)
-        Me.Panel3.Controls.Add(Me.Label7)
-        Me.Panel3.Controls.Add(Me.txtCatatan)
-        Me.Panel3.Controls.Add(Me.Label6)
-        Me.Panel3.Controls.Add(Me.txtAlamat)
-        Me.Panel3.Controls.Add(Me.Label5)
-        Me.Panel3.Controls.Add(Me.txtTelepon)
-        Me.Panel3.Controls.Add(Me.Label4)
-        Me.Panel3.Controls.Add(Me.txtNamaPemesan)
-        Me.Panel3.Controls.Add(Me.Label3)
-        Me.Panel3.Controls.Add(Me.lblStep1)
-        Me.Panel3.Controls.Add(Me.pnlCard)
-        Me.Panel3.Location = New Point(256, 94)
-        Me.Panel3.Margin = New Padding(2)
-        Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New Size(890, 554)
-        Me.Panel3.TabIndex = 11
+        ' 
+        Panel3.BackColor = Color.Thistle
+        Panel3.Controls.Add(txtRingkasan)
+        Panel3.Controls.Add(Label10)
+        Panel3.Controls.Add(dtpCheckOut)
+        Panel3.Controls.Add(Label9)
+        Panel3.Controls.Add(dtpCheckIn)
+        Panel3.Controls.Add(Label8)
+        Panel3.Controls.Add(lblStep3)
+        Panel3.Controls.Add(lblTotal2)
+        Panel3.Controls.Add(dgvLayanan)
+        Panel3.Controls.Add(lblStep2)
+        Panel3.Controls.Add(btnNext1)
+        Panel3.Controls.Add(chkPickup)
+        Panel3.Controls.Add(cmbKucing)
+        Panel3.Controls.Add(Label7)
+        Panel3.Controls.Add(txtCatatan)
+        Panel3.Controls.Add(Label6)
+        Panel3.Controls.Add(txtAlamat)
+        Panel3.Controls.Add(Label5)
+        Panel3.Controls.Add(txtTelepon)
+        Panel3.Controls.Add(Label4)
+        Panel3.Controls.Add(txtNamaPemesan)
+        Panel3.Controls.Add(Label3)
+        Panel3.Controls.Add(lblStep1)
+        Panel3.Controls.Add(pnlCard)
+        Panel3.Location = New Point(256, 94)
+        Panel3.Margin = New Padding(2)
+        Panel3.Name = "Panel3"
+        Panel3.Size = New Size(890, 554)
+        Panel3.TabIndex = 11
+        ' 
+        ' txtRingkasan
+        ' 
+        txtRingkasan.BackColor = Color.White
+        txtRingkasan.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        txtRingkasan.ForeColor = Color.DarkOliveGreen
+        txtRingkasan.Location = New Point(320, 88)
+        txtRingkasan.Name = "txtRingkasan"
+        txtRingkasan.Size = New Size(540, 30)
+        txtRingkasan.TabIndex = 37
+        ' 
+        ' Label10
+        ' 
+        Label10.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label10.ForeColor = Color.DarkOliveGreen
+        Label10.Location = New Point(320, 60)
+        Label10.Name = "Label10"
+        Label10.Size = New Size(200, 23)
+        Label10.TabIndex = 36
+        Label10.Text = "Ringkasan"
+        ' 
+        ' dtpCheckOut
+        ' 
+        dtpCheckOut.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        dtpCheckOut.Location = New Point(24, 158)
+        dtpCheckOut.Name = "dtpCheckOut"
+        dtpCheckOut.Size = New Size(260, 30)
+        dtpCheckOut.TabIndex = 35
+        ' 
+        ' Label9
+        ' 
+        Label9.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label9.ForeColor = Color.DarkOliveGreen
+        Label9.Location = New Point(24, 130)
+        Label9.Name = "Label9"
+        Label9.Size = New Size(200, 23)
+        Label9.TabIndex = 34
+        Label9.Text = "Check Out"
+        ' 
+        ' dtpCheckIn
+        ' 
+        dtpCheckIn.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        dtpCheckIn.Location = New Point(24, 88)
+        dtpCheckIn.Name = "dtpCheckIn"
+        dtpCheckIn.Size = New Size(260, 30)
+        dtpCheckIn.TabIndex = 33
+        ' 
+        ' Label8
+        ' 
+        Label8.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label8.ForeColor = Color.DarkOliveGreen
+        Label8.Location = New Point(24, 60)
+        Label8.Name = "Label8"
+        Label8.Size = New Size(200, 23)
+        Label8.TabIndex = 32
+        Label8.Text = "Check In"
+        ' 
+        ' lblStep3
+        ' 
+        lblStep3.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblStep3.ForeColor = Color.DarkOliveGreen
+        lblStep3.Location = New Point(24, 18)
+        lblStep3.Name = "lblStep3"
+        lblStep3.Size = New Size(500, 23)
+        lblStep3.TabIndex = 31
+        lblStep3.Text = "Langkah 3 / 3 - Konfirmasi"
+        ' 
+        ' lblTotal2
+        ' 
+        lblTotal2.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblTotal2.ForeColor = Color.DarkOliveGreen
+        lblTotal2.Location = New Point(590, 70)
+        lblTotal2.Name = "lblTotal2"
+        lblTotal2.Size = New Size(270, 30)
+        lblTotal2.TabIndex = 28
+        lblTotal2.Text = "Total: Rp 0"
+        ' 
+        ' dgvLayanan
+        ' 
+        dgvLayanan.AllowUserToAddRows = False
+        dgvLayanan.AllowUserToDeleteRows = False
+        dgvLayanan.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+        dgvLayanan.BackgroundColor = Color.Thistle
+        dgvLayanan.ColumnHeadersHeight = 29
+        dgvLayanan.Location = New Point(24, 58)
+        dgvLayanan.Name = "dgvLayanan"
+        dgvLayanan.ReadOnly = True
+        dgvLayanan.RowHeadersVisible = False
+        dgvLayanan.RowHeadersWidth = 51
+        dgvLayanan.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+        dgvLayanan.Size = New Size(540, 380)
+        dgvLayanan.TabIndex = 27
+        ' 
+        ' lblStep2
+        ' 
+        lblStep2.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblStep2.ForeColor = Color.DarkOliveGreen
+        lblStep2.Location = New Point(24, 18)
+        lblStep2.Name = "lblStep2"
+        lblStep2.Size = New Size(500, 23)
+        lblStep2.TabIndex = 26
+        lblStep2.Text = "Langkah 2 / 3 - Paket Layanan"
+        ' 
+        ' btnNext1
+        ' 
+        btnNext1.BackColor = Color.LightGoldenrodYellow
+        btnNext1.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNext1.ForeColor = Color.DarkOliveGreen
+        btnNext1.Location = New Point(700, 480)
+        btnNext1.Margin = New Padding(2)
+        btnNext1.Name = "btnNext1"
+        btnNext1.Size = New Size(160, 40)
+        btnNext1.TabIndex = 25
+        btnNext1.Text = "Selanjutnya"
+        btnNext1.UseVisualStyleBackColor = False
+        ' 
+        ' chkPickup
+        ' 
+        chkPickup.AutoSize = True
+        chkPickup.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        chkPickup.ForeColor = Color.DarkOliveGreen
+        chkPickup.Location = New Point(600, 130)
+        chkPickup.Name = "chkPickup"
+        chkPickup.Size = New Size(175, 24)
+        chkPickup.TabIndex = 24
+        chkPickup.Text = "Butuh Antar Jemput"
+        chkPickup.UseVisualStyleBackColor = True
+        ' 
+        ' cmbKucing
+        ' 
+        cmbKucing.BackColor = Color.White
+        cmbKucing.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        cmbKucing.ForeColor = Color.DarkOliveGreen
+        cmbKucing.Location = New Point(600, 86)
+        cmbKucing.Name = "cmbKucing"
+        cmbKucing.Size = New Size(260, 31)
+        cmbKucing.TabIndex = 23
+        ' 
+        ' Label7
+        ' 
+        Label7.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label7.ForeColor = Color.DarkOliveGreen
+        Label7.Location = New Point(600, 58)
+        Label7.Name = "Label7"
+        Label7.Size = New Size(250, 23)
+        Label7.TabIndex = 22
+        Label7.Text = "Pilih Kucing"
+        ' 
+        ' txtCatatan
+        ' 
+        txtCatatan.BackColor = Color.White
+        txtCatatan.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        txtCatatan.ForeColor = Color.DarkOliveGreen
+        txtCatatan.Location = New Point(24, 320)
+        txtCatatan.Name = "txtCatatan"
+        txtCatatan.Size = New Size(540, 30)
+        txtCatatan.TabIndex = 21
+        ' 
+        ' Label6
+        ' 
+        Label6.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label6.ForeColor = Color.DarkOliveGreen
+        Label6.Location = New Point(24, 292)
+        Label6.Name = "Label6"
+        Label6.Size = New Size(250, 23)
+        Label6.TabIndex = 20
+        Label6.Text = "Catatan Kesehatan"
+        ' 
+        ' txtAlamat
+        ' 
+        txtAlamat.BackColor = Color.White
+        txtAlamat.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        txtAlamat.ForeColor = Color.DarkOliveGreen
+        txtAlamat.Location = New Point(24, 222)
+        txtAlamat.Name = "txtAlamat"
+        txtAlamat.Size = New Size(540, 30)
+        txtAlamat.TabIndex = 19
+        ' 
+        ' Label5
+        ' 
+        Label5.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label5.ForeColor = Color.DarkOliveGreen
+        Label5.Location = New Point(24, 194)
+        Label5.Name = "Label5"
+        Label5.Size = New Size(250, 23)
+        Label5.TabIndex = 18
+        Label5.Text = "Alamat"
+        ' 
+        ' txtTelepon
+        ' 
+        txtTelepon.BackColor = Color.White
+        txtTelepon.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        txtTelepon.ForeColor = Color.DarkOliveGreen
+        txtTelepon.Location = New Point(24, 154)
+        txtTelepon.Name = "txtTelepon"
+        txtTelepon.Size = New Size(250, 30)
+        txtTelepon.TabIndex = 17
+        ' 
+        ' Label4
+        ' 
+        Label4.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label4.ForeColor = Color.DarkOliveGreen
+        Label4.Location = New Point(24, 126)
+        Label4.Name = "Label4"
+        Label4.Size = New Size(250, 23)
+        Label4.TabIndex = 16
+        Label4.Text = "No. Telepon"
+        ' 
+        ' txtNamaPemesan
+        ' 
+        txtNamaPemesan.BackColor = Color.White
+        txtNamaPemesan.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        txtNamaPemesan.ForeColor = Color.DarkOliveGreen
+        txtNamaPemesan.Location = New Point(24, 86)
+        txtNamaPemesan.Name = "txtNamaPemesan"
+        txtNamaPemesan.Size = New Size(400, 30)
+        txtNamaPemesan.TabIndex = 15
+        ' 
+        ' Label3
+        ' 
+        Label3.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label3.ForeColor = Color.DarkOliveGreen
+        Label3.Location = New Point(24, 58)
+        Label3.Name = "Label3"
+        Label3.Size = New Size(250, 23)
+        Label3.TabIndex = 14
+        Label3.Text = "Nama Pemesan"
+        ' 
+        ' lblStep1
+        ' 
+        lblStep1.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblStep1.ForeColor = Color.DarkOliveGreen
+        lblStep1.Location = New Point(24, 18)
+        lblStep1.Name = "lblStep1"
+        lblStep1.Size = New Size(500, 23)
+        lblStep1.TabIndex = 13
+        lblStep1.Text = "Langkah 1 / 3 - Data Pemesan"
         ' 
         ' pnlCard
         ' 
-        Me.pnlCard.BackColor = Color.White
-        Me.pnlCard.BorderStyle = BorderStyle.FixedSingle
-        Me.pnlCard.Location = New Point(16, 16)
-        Me.pnlCard.Name = "pnlCard"
-        Me.pnlCard.Size = New Size(858, 522)
-        Me.pnlCard.TabIndex = 12
-        '
-        ' lblStep1
-        '
-        Me.lblStep1.AutoSize = False
-        Me.lblStep1.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.lblStep1.ForeColor = Color.DarkOliveGreen
-        Me.lblStep1.Location = New Point(24, 18)
-        Me.lblStep1.Name = "lblStep1"
-        Me.lblStep1.Size = New Size(500, 23)
-        Me.lblStep1.TabIndex = 13
-        Me.lblStep1.Text = "Langkah 1 / 3 - Data Pemesan"
-        '
-        ' Label3
-        '
-        Me.Label3.AutoSize = False
-        Me.Label3.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.Label3.ForeColor = Color.DarkOliveGreen
-        Me.Label3.Location = New Point(24, 58)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New Size(250, 23)
-        Me.Label3.TabIndex = 14
-        Me.Label3.Text = "Nama Pemesan"
-        '
-        ' txtNamaPemesan
-        '
-        Me.txtNamaPemesan.BackColor = Color.White
-        Me.txtNamaPemesan.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Me.txtNamaPemesan.ForeColor = Color.DarkOliveGreen
-        Me.txtNamaPemesan.Location = New Point(24, 86)
-        Me.txtNamaPemesan.Name = "txtNamaPemesan"
-        Me.txtNamaPemesan.Size = New Size(400, 30)
-        Me.txtNamaPemesan.TabIndex = 15
-        Me.txtNamaPemesan.Text = ""
-        '
-        ' Label4
-        '
-        Me.Label4.AutoSize = False
-        Me.Label4.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.Label4.ForeColor = Color.DarkOliveGreen
-        Me.Label4.Location = New Point(24, 126)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New Size(250, 23)
-        Me.Label4.TabIndex = 16
-        Me.Label4.Text = "No. Telepon"
-        '
-        ' txtTelepon
-        '
-        Me.txtTelepon.BackColor = Color.White
-        Me.txtTelepon.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Me.txtTelepon.ForeColor = Color.DarkOliveGreen
-        Me.txtTelepon.Location = New Point(24, 154)
-        Me.txtTelepon.Name = "txtTelepon"
-        Me.txtTelepon.Size = New Size(250, 30)
-        Me.txtTelepon.TabIndex = 17
-        Me.txtTelepon.Text = ""
-        '
-        ' Label5
-        '
-        Me.Label5.AutoSize = False
-        Me.Label5.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.Label5.ForeColor = Color.DarkOliveGreen
-        Me.Label5.Location = New Point(24, 194)
-        Me.Label5.Name = "Label5"
-        Me.Label5.Size = New Size(250, 23)
-        Me.Label5.TabIndex = 18
-        Me.Label5.Text = "Alamat"
-        '
-        ' txtAlamat
-        '
-        Me.txtAlamat.BackColor = Color.White
-        Me.txtAlamat.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Me.txtAlamat.ForeColor = Color.DarkOliveGreen
-        Me.txtAlamat.Location = New Point(24, 222)
-        Me.txtAlamat.Name = "txtAlamat"
-        Me.txtAlamat.Size = New Size(540, 60)
-        Me.txtAlamat.TabIndex = 19
-        Me.txtAlamat.Text = ""
-        '
-        ' Label6
-        '
-        Me.Label6.AutoSize = False
-        Me.Label6.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.Label6.ForeColor = Color.DarkOliveGreen
-        Me.Label6.Location = New Point(24, 292)
-        Me.Label6.Name = "Label6"
-        Me.Label6.Size = New Size(250, 23)
-        Me.Label6.TabIndex = 20
-        Me.Label6.Text = "Catatan Kesehatan"
-        '
-        ' txtCatatan
-        '
-        Me.txtCatatan.BackColor = Color.White
-        Me.txtCatatan.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Me.txtCatatan.ForeColor = Color.DarkOliveGreen
-        Me.txtCatatan.Location = New Point(24, 320)
-        Me.txtCatatan.Name = "txtCatatan"
-        Me.txtCatatan.Size = New Size(540, 60)
-        Me.txtCatatan.TabIndex = 21
-        Me.txtCatatan.Text = ""
-        '
-        ' Label7
-        '
-        Me.Label7.AutoSize = False
-        Me.Label7.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.Label7.ForeColor = Color.DarkOliveGreen
-        Me.Label7.Location = New Point(600, 58)
-        Me.Label7.Name = "Label7"
-        Me.Label7.Size = New Size(250, 23)
-        Me.Label7.TabIndex = 22
-        Me.Label7.Text = "Pilih Kucing"
-        '
-        ' cmbKucing
-        '
-        Me.cmbKucing.BackColor = Color.White
-        Me.cmbKucing.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Me.cmbKucing.ForeColor = Color.DarkOliveGreen
-        Me.cmbKucing.Location = New Point(600, 86)
-        Me.cmbKucing.Name = "cmbKucing"
-        Me.cmbKucing.Size = New Size(260, 30)
-        Me.cmbKucing.TabIndex = 23
-        '
-        ' chkPickup
-        '
-        Me.chkPickup.AutoSize = True
-        Me.chkPickup.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.chkPickup.ForeColor = Color.DarkOliveGreen
-        Me.chkPickup.Location = New Point(600, 130)
-        Me.chkPickup.Name = "chkPickup"
-        Me.chkPickup.Size = New Size(260, 24)
-        Me.chkPickup.TabIndex = 24
-        Me.chkPickup.Text = "Butuh Antar Jemput"
-        Me.chkPickup.UseVisualStyleBackColor = True
-        '
-        ' btnNext1
-        '
-        Me.btnNext1.BackColor = Color.LightGoldenrodYellow
-        Me.btnNext1.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.btnNext1.ForeColor = Color.DarkOliveGreen
-        Me.btnNext1.Location = New Point(700, 480)
-        Me.btnNext1.Margin = New Padding(2)
-        Me.btnNext1.Name = "btnNext1"
-        Me.btnNext1.Size = New Size(160, 40)
-        Me.btnNext1.TabIndex = 25
-        Me.btnNext1.Text = "Selanjutnya"
-        Me.btnNext1.UseVisualStyleBackColor = False
-        '
-        ' lblStep2
-        '
-        Me.lblStep2.AutoSize = False
-        Me.lblStep2.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.lblStep2.ForeColor = Color.DarkOliveGreen
-        Me.lblStep2.Location = New Point(24, 18)
-        Me.lblStep2.Name = "lblStep2"
-        Me.lblStep2.Size = New Size(500, 23)
-        Me.lblStep2.TabIndex = 26
-        Me.lblStep2.Text = "Langkah 2 / 3 - Paket Layanan"
-        '
-        ' dgvLayanan
-        '
-        Me.dgvLayanan.AllowUserToAddRows = False
-        Me.dgvLayanan.AllowUserToDeleteRows = False
-        Me.dgvLayanan.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
-        Me.dgvLayanan.BackColor = Color.Thistle
-        Me.dgvLayanan.BackgroundColor = Color.Thistle
-        Me.dgvLayanan.Location = New Point(24, 58)
-        Me.dgvLayanan.Name = "dgvLayanan"
-        Me.dgvLayanan.ReadOnly = True
-        Me.dgvLayanan.RowHeadersVisible = False
-        Me.dgvLayanan.SelectionMode = DataGridViewSelectionMode.FullRowSelect
-        Me.dgvLayanan.Size = New Size(540, 380)
-        Me.dgvLayanan.TabIndex = 27
-        '
-        ' lblTotal2
-        '
-        Me.lblTotal2.AutoSize = False
-        Me.lblTotal2.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.lblTotal2.ForeColor = Color.DarkOliveGreen
-        Me.lblTotal2.Location = New Point(590, 70)
-        Me.lblTotal2.Name = "lblTotal2"
-        Me.lblTotal2.Size = New Size(270, 30)
-        Me.lblTotal2.TabIndex = 28
-        Me.lblTotal2.Text = "Total: Rp 0"
-        '
-        ' btnBack2
-        '
-        Me.btnBack2.BackColor = Color.LightGoldenrodYellow
-        Me.btnBack2.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.btnBack2.ForeColor = Color.DarkOliveGreen
-        Me.btnBack2.Location = New Point(590, 480)
-        Me.btnBack2.Margin = New Padding(2)
-        Me.btnBack2.Name = "btnBack2"
-        Me.btnBack2.Size = New Size(160, 40)
-        Me.btnBack2.TabIndex = 29
-        Me.btnBack2.Text = "Kembali"
-        Me.btnBack2.UseVisualStyleBackColor = False
-        '
-        ' btnNext2
-        '
-        Me.btnNext2.BackColor = Color.LightGoldenrodYellow
-        Me.btnNext2.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.btnNext2.ForeColor = Color.DarkOliveGreen
-        Me.btnNext2.Location = New Point(590, 430)
-        Me.btnNext2.Margin = New Padding(2)
-        Me.btnNext2.Name = "btnNext2"
-        Me.btnNext2.Size = New Size(160, 40)
-        Me.btnNext2.TabIndex = 30
-        Me.btnNext2.Text = "Selanjutnya"
-        Me.btnNext2.UseVisualStyleBackColor = False
-        '
-        ' lblStep3
-        '
-        Me.lblStep3.AutoSize = False
-        Me.lblStep3.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.lblStep3.ForeColor = Color.DarkOliveGreen
-        Me.lblStep3.Location = New Point(24, 18)
-        Me.lblStep3.Name = "lblStep3"
-        Me.lblStep3.Size = New Size(500, 23)
-        Me.lblStep3.TabIndex = 31
-        Me.lblStep3.Text = "Langkah 3 / 3 - Konfirmasi"
-        '
-        ' Label8
-        '
-        Me.Label8.AutoSize = False
-        Me.Label8.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.Label8.ForeColor = Color.DarkOliveGreen
-        Me.Label8.Location = New Point(24, 60)
-        Me.Label8.Name = "Label8"
-        Me.Label8.Size = New Size(200, 23)
-        Me.Label8.TabIndex = 32
-        Me.Label8.Text = "Check In"
-        '
-        ' dtpCheckIn
-        '
-        Me.dtpCheckIn.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Me.dtpCheckIn.Location = New Point(24, 88)
-        Me.dtpCheckIn.Name = "dtpCheckIn"
-        Me.dtpCheckIn.Size = New Size(260, 30)
-        Me.dtpCheckIn.TabIndex = 33
-        '
-        ' Label9
-        '
-        Me.Label9.AutoSize = False
-        Me.Label9.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.Label9.ForeColor = Color.DarkOliveGreen
-        Me.Label9.Location = New Point(24, 130)
-        Me.Label9.Name = "Label9"
-        Me.Label9.Size = New Size(200, 23)
-        Me.Label9.TabIndex = 34
-        Me.Label9.Text = "Check Out"
-        '
-        ' dtpCheckOut
-        '
-        Me.dtpCheckOut.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Me.dtpCheckOut.Location = New Point(24, 158)
-        Me.dtpCheckOut.Name = "dtpCheckOut"
-        Me.dtpCheckOut.Size = New Size(260, 30)
-        Me.dtpCheckOut.TabIndex = 35
-        '
-        ' Label10
-        '
-        Me.Label10.AutoSize = False
-        Me.Label10.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.Label10.ForeColor = Color.DarkOliveGreen
-        Me.Label10.Location = New Point(320, 60)
-        Me.Label10.Name = "Label10"
-        Me.Label10.Size = New Size(200, 23)
-        Me.Label10.TabIndex = 36
-        Me.Label10.Text = "Ringkasan"
-        '
-        ' txtRingkasan
-        '
-        Me.txtRingkasan.BackColor = Color.White
-        Me.txtRingkasan.Font = New Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Me.txtRingkasan.ForeColor = Color.DarkOliveGreen
-        Me.txtRingkasan.Location = New Point(320, 88)
-        Me.txtRingkasan.Name = "txtRingkasan"
-        Me.txtRingkasan.Size = New Size(540, 220)
-        Me.txtRingkasan.TabIndex = 37
-        Me.txtRingkasan.Text = ""
-        '
-        ' btnBack3
-        '
-        Me.btnBack3.BackColor = Color.LightGoldenrodYellow
-        Me.btnBack3.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.btnBack3.ForeColor = Color.DarkOliveGreen
-        Me.btnBack3.Location = New Point(590, 480)
-        Me.btnBack3.Margin = New Padding(2)
-        Me.btnBack3.Name = "btnBack3"
-        Me.btnBack3.Size = New Size(160, 40)
-        Me.btnBack3.TabIndex = 38
-        Me.btnBack3.Text = "Kembali"
-        Me.btnBack3.UseVisualStyleBackColor = False
-        '
+        pnlCard.BackColor = Color.White
+        pnlCard.BorderStyle = BorderStyle.FixedSingle
+        pnlCard.Controls.Add(btnAjukan)
+        pnlCard.Controls.Add(btnBack3)
+        pnlCard.Controls.Add(btnBack2)
+        pnlCard.Controls.Add(btnNext2)
+        pnlCard.Location = New Point(16, 16)
+        pnlCard.Name = "pnlCard"
+        pnlCard.Size = New Size(858, 522)
+        pnlCard.TabIndex = 12
+        ' 
         ' btnAjukan
-        '
-        Me.btnAjukan.BackColor = Color.MediumVioletRed
-        Me.btnAjukan.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Me.btnAjukan.ForeColor = Color.SeaShell
-        Me.btnAjukan.Location = New Point(590, 430)
-        Me.btnAjukan.Margin = New Padding(2)
-        Me.btnAjukan.Name = "btnAjukan"
-        Me.btnAjukan.Size = New Size(160, 40)
-        Me.btnAjukan.TabIndex = 39
-        Me.btnAjukan.Text = "Ajukan Reservasi"
-        Me.btnAjukan.UseVisualStyleBackColor = False
-        '
+        ' 
+        btnAjukan.BackColor = Color.MediumVioletRed
+        btnAjukan.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnAjukan.ForeColor = Color.SeaShell
+        btnAjukan.Location = New Point(683, 463)
+        btnAjukan.Margin = New Padding(2)
+        btnAjukan.Name = "btnAjukan"
+        btnAjukan.Size = New Size(160, 40)
+        btnAjukan.TabIndex = 39
+        btnAjukan.Text = "Ajukan Reservasi"
+        btnAjukan.UseVisualStyleBackColor = False
+        ' 
+        ' btnBack3
+        ' 
+        btnBack3.BackColor = Color.LightGoldenrodYellow
+        btnBack3.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnBack3.ForeColor = Color.DarkOliveGreen
+        btnBack3.Location = New Point(507, 463)
+        btnBack3.Margin = New Padding(2)
+        btnBack3.Name = "btnBack3"
+        btnBack3.Size = New Size(160, 40)
+        btnBack3.TabIndex = 38
+        btnBack3.Text = "Kembali"
+        btnBack3.UseVisualStyleBackColor = False
+        ' 
+        ' btnBack2
+        ' 
+        btnBack2.BackColor = Color.LightGoldenrodYellow
+        btnBack2.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnBack2.ForeColor = Color.DarkOliveGreen
+        btnBack2.Location = New Point(507, 463)
+        btnBack2.Margin = New Padding(2)
+        btnBack2.Name = "btnBack2"
+        btnBack2.Size = New Size(160, 40)
+        btnBack2.TabIndex = 29
+        btnBack2.Text = "Kembali"
+        btnBack2.UseVisualStyleBackColor = False
+        ' 
+        ' btnNext2
+        ' 
+        btnNext2.BackColor = Color.LightGoldenrodYellow
+        btnNext2.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNext2.ForeColor = Color.DarkOliveGreen
+        btnNext2.Location = New Point(683, 463)
+        btnNext2.Margin = New Padding(2)
+        btnNext2.Name = "btnNext2"
+        btnNext2.Size = New Size(160, 40)
+        btnNext2.TabIndex = 30
+        btnNext2.Text = "Selanjutnya"
+        btnNext2.UseVisualStyleBackColor = False
+        ' 
         ' FormReservasiWizard
-        '
-        Me.AutoScaleDimensions = New SizeF(8F, 20F)
-        Me.AutoScaleMode = AutoScaleMode.Font
-        Me.ClientSize = New Size(1156, 658)
-        Me.Controls.Add(Me.Panel3)
-        Me.Controls.Add(Me.Panel2)
-        Me.Controls.Add(Me.Panel1)
-        Me.Margin = New Padding(2)
-        Me.FormBorderStyle = FormBorderStyle.FixedSingle
-        Me.MaximizeBox = False
-        Me.MinimizeBox = False
-        Me.Name = "FormReservasiWizard"
-        Me.StartPosition = FormStartPosition.CenterScreen
-        Me.Text = "Reservasi"
-        Me.Panel1.ResumeLayout(False)
-        Me.Panel1.PerformLayout()
-        Me.Panel2.ResumeLayout(False)
-        Me.Panel2.PerformLayout()
-        Me.Panel3.ResumeLayout(False)
-        Me.Panel3.PerformLayout()
-        CType(Me.dgvLayanan, ComponentModel.ISupportInitialize).EndInit()
-        Me.ResumeLayout(False)
+        ' 
+        AutoScaleDimensions = New SizeF(8F, 20F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(1156, 658)
+        Controls.Add(Panel3)
+        Controls.Add(Panel2)
+        Controls.Add(Panel1)
+        FormBorderStyle = FormBorderStyle.FixedSingle
+        Margin = New Padding(2)
+        MaximizeBox = False
+        MinimizeBox = False
+        Name = "FormReservasiWizard"
+        StartPosition = FormStartPosition.CenterScreen
+        Text = "Reservasi"
+        Panel1.ResumeLayout(False)
+        Panel1.PerformLayout()
+        Panel2.ResumeLayout(False)
+        Panel2.PerformLayout()
+        Panel3.ResumeLayout(False)
+        Panel3.PerformLayout()
+        CType(dgvLayanan, ComponentModel.ISupportInitialize).EndInit()
+        pnlCard.ResumeLayout(False)
+        ResumeLayout(False)
     End Sub
 
     Friend WithEvents Panel1 As Panel

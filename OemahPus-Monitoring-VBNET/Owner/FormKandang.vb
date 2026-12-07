@@ -111,4 +111,8 @@ Public Class FormKandang
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Sub
+
+    Private Sub btnMenuCustomer_Click(sender As Object, e As EventArgs) Handles btnMenuCustomer.Click
+
+    End Sub
 End Class

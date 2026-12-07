@@ -124,4 +124,8 @@ Public Class FormDataPaketLayanan
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Sub
+
+    Private Sub btnMenuLayanan_Click(sender As Object, e As EventArgs) Handles btnMenuLayanan.Click
+
+    End Sub
 End Class
